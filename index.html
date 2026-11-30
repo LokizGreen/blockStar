@@ -6,19 +6,19 @@
 <title>Blockstar</title>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400;600&display=swap");
-:root{--bg:#e9eef3;--panel:#ffffff;--ink:#17243a;--muted:#5d6b82;--line:#d3dbe6;--grid:#dfe7ef;--motion:#3d7dff;--looks:#9b5cf0;--control:#f29d1c;--event:#ffd23f;--code:#101a2b;--codeink:#d9e6ff;--lit:rgba(255,210,63,.45)}
+:root{--bg:#fff9db;--panel:#ffffff;--ink:#17243a;--muted:#5d6b82;--line:#d3dbe6;--grid:#dfe7ef;--motion:#3d7dff;--looks:#9b5cf0;--control:#f29d1c;--event:#ffd500;--code:#101a2b;--codeink:#d9e6ff;--lit:rgba(255,210,63,.45)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e1522;--panel:#162033;--ink:#e6edf8;--muted:#8fa0bb;--line:#26344d;--grid:#1c2a40}}
 :root[data-theme="dark"]{--bg:#0e1522;--panel:#162033;--ink:#e6edf8;--muted:#8fa0bb;--line:#26344d;--grid:#1c2a40}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:10px 14px;background:#ffd500;border-bottom:1px solid #e6b800}
 .hl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .seg{display:flex}.seg .btn{border-radius:0;margin-left:-1px}.seg .btn:first-child{border-radius:9px 0 0 9px;margin-left:0}.seg .btn:last-child{border-radius:0 9px 9px 0}.seg .btn[aria-pressed="true"]{background:var(--motion);color:#fff;border-color:var(--motion)}
 h1{font-size:20px;font-weight:800;margin:0 10px 0 0;letter-spacing:-.01em}
 .btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:6px 11px;cursor:pointer;font:inherit;font-weight:600}
 .btn:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--motion);outline-offset:2px}
-.btn.go{background:#1fa37a;color:#fff;border-color:#1fa37a}
+.btn.go{background:#ffd500;color:#1a1a1a;border-color:#ffd500}
 .btn.stop{background:#e5484d;color:#fff;border-color:#e5484d}
 #status{margin-left:auto;color:var(--muted);font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:13px}
 main{display:grid;grid-template-columns:200px minmax(0,1fr) 430px;gap:12px;padding:12px;min-height:calc(100vh - 60px)}
@@ -79,7 +79,7 @@ pre{margin:0;flex:1;color:var(--codeink);padding:10px 14px 10px 10px;font:inheri
 .btn.big{padding:12px 20px;font-size:16px}
 .sect{margin:0 20px 10px;font-size:18px}
 #gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:0 20px 30px}
-.gcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.gcard{background:var(--panel);border:2px solid #ffd500;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .gcard img,.gfallback{width:100%;aspect-ratio:4/3;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#fff;font-size:64px}
 .gfallback{background:linear-gradient(135deg,#1d2b47,#2d3b55)}
 .gb{padding:10px 12px;display:flex;flex-direction:column;gap:4px}
@@ -87,15 +87,15 @@ pre{margin:0;flex:1;color:var(--codeink);padding:10px 14px 10px 10px;font:inheri
 .gb small{color:var(--muted)}
 .gbtn{display:flex;gap:6px;margin-top:6px}
 .gbtn .btn{flex:1;padding:5px 8px}
-.topnav{background:linear-gradient(90deg,#1d2b47,#2d3b55);color:#fff;border-bottom:0;box-shadow:0 4px 18px rgba(0,0,0,.25)}
-.topnav .btn{border-radius:999px;background:rgba(255,255,255,.12);color:#fff;border-color:transparent;padding:7px 16px}
+.topnav{background:#ffd500;color:#1a1a1a;border-bottom:0;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.topnav .btn{border-radius:999px;background:rgba(0,0,0,.08);color:#1a1a1a;border-color:transparent;padding:7px 16px}
 .topnav .btn:hover{background:rgba(255,255,255,.22)}
-.topnav .btn.go{background:#ffd23f;color:#1a1a1a}
+.topnav .btn.go{background:#ffd500;color:#1a1a1a}
 .brand{font-size:22px;letter-spacing:.01em}
-.brand::before{content:"⭐ "}
+.brand::before{content:""}
 header{box-shadow:0 2px 12px rgba(0,0,0,.08)}
 header .btn{border-radius:999px;padding:6px 14px}
-.hero h2{background:linear-gradient(90deg,#3d7dff,#9b5cf0,#f29d1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h2{color:var(--ink)}
 .gcard{transition:transform .15s,box-shadow .15s}
 .gcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
 #palette{display:block}
@@ -105,18 +105,45 @@ header .btn{border-radius:999px;padding:6px 14px}
 #palette .pcol h3::after{content:"\25be";font-size:12px}
 #palette .pcol.closed h3::after{content:"\25b8"}
 #palette .pcol.closed > :not(h3){display:none}
-.hero{background:radial-gradient(circle at 20% 0%,rgba(61,125,255,.25),transparent 55%),radial-gradient(circle at 80% 10%,rgba(155,92,240,.25),transparent 50%),var(--bg)}
+.hero{background:#fff3b8}
 .pill{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13px;color:var(--muted);margin-bottom:12px}
 .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:0 20px 24px;max-width:960px;margin:0 auto}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#3d7dff,#9b5cf0);color:#fff;font-size:14px}
+.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#334155;color:#fff;font-size:14px}
 .step h4{margin:10px 0 4px;font-size:16px}
 .step p{margin:0;color:var(--muted);font-size:14px}
 .rowhead{display:flex;align-items:baseline;gap:12px;padding:0 20px;margin-top:8px}
 .muted{color:var(--muted);font-size:13px}
 .foot{text-align:center;color:var(--muted);font-size:13px;padding:18px;border-top:1px solid var(--line)}
 .pcol.closed > :not(h3){display:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.float{font-size:64px;display:inline-block;animation:float 3s ease-in-out infinite;margin-bottom:6px}
+#stage:fullscreen,#stage:-webkit-full-screen{width:100vw;height:100vh;object-fit:contain;border:0;border-radius:0;background:#000}
+#player{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px;background:radial-gradient(circle at 50% 0%,rgba(61,125,255,.25),transparent 60%),var(--bg)}
+.pbar{display:flex;gap:8px;align-items:center;width:min(960px,100%);flex-wrap:wrap}
+.ptitle{font-weight:800;font-size:18px}
+.pby{color:var(--muted);font-size:13px;margin-right:auto}
+#pstagebox{width:min(960px,100%)}
+.phelp{color:var(--muted);font-size:13px;margin:0}
+.tring{position:fixed;border:3px solid #ff8c1a;border-radius:10px;pointer-events:none;z-index:199;transition:all .5s ease;animation:tpulse 1.4s ease-in-out infinite}
+@keyframes tpulse{0%,100%{box-shadow:0 0 0 4px rgba(255,140,26,.3)}50%{box-shadow:0 0 0 12px rgba(255,140,26,.05)}}
+.tcursor{position:fixed;left:0;top:0;font-size:30px;pointer-events:none;z-index:200;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.tcursor.click{animation:tpress .35s ease}
+@keyframes tpress{0%{scale:1}40%{scale:.7}100%{scale:1}}
+.tutbox{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:12px 14px;border-radius:14px;z-index:201;display:flex;flex-direction:column;gap:10px;width:min(560px,94vw);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.tutcap{font-size:15px;line-height:1.4}
+.tutbtns{display:flex;gap:8px;justify-content:flex-end}
+.tutbtns .btn{padding:5px 12px}
+.bal{font-weight:800;background:#fff;color:#1a1a1a;border-radius:999px;padding:6px 14px;margin-left:auto}
+.earn{max-width:640px;margin:0 auto 10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.earn ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;padding:0 20px 20px}
+.item{background:var(--panel);border:2px solid #ffd500;border-radius:14px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.item .em{font-size:48px}
+.item small{color:var(--muted)}
+.item .btn{margin-top:4px}
+.adminbar{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 10px}
 .ver{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:0}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 @media (max-width:900px){header{grid-template-columns:1fr}#status{justify-self:start}}
@@ -125,20 +152,41 @@ header .btn{border-radius:999px;padding:6px 14px}
 </style>
 </head>
 <body>
+<div id="tring" class="tring" hidden></div>
+<div id="tcursor" class="tcursor" hidden>🖱️</div>
+<div id="tutbox" class="tutbox" hidden>
+  <span id="tutcap" class="tutcap"></span>
+  <div class="tutbtns"><button class="btn" id="tutprev">Back</button><button class="btn" id="tutplay">Pause</button><button class="btn" id="tutnext">Next</button><button class="btn" id="tutclose">Close</button></div>
+</div>
+<section id="store" hidden>
+  <nav class="topnav"><button class="btn" id="storeHome">← Home</button><span class="brand">Assets Store</span><span class="bal" id="coinbal"></span></nav>
+  <div class="hero"><h2>Assets Store</h2><p>Spend coins on sprites and code. Earn coins by making, running, and playing games.</p></div>
+  <div class="earn"><b>How to earn coins</b><ul><li>You start with 50 coins</li><li>Run a game with the green flag: +2</li><li>Publish a game: +20</li><li>Play someone else's game: +1</li></ul></div>
+  <div id="adminbar" class="adminbar" hidden><button class="btn go" id="addSprite">+ Add sprite</button><button class="btn go" id="addCode">+ Add code pack</button><button class="btn" id="restoreAll">Restore removed</button></div>
+  <div class="rowhead"><h3 class="sect">Sprites</h3></div>
+  <div class="sgrid" id="spritegrid"></div>
+  <div class="rowhead"><h3 class="sect">Code packs</h3></div>
+  <div class="sgrid" id="codegrid"></div>
+</section>
+<section id="player" hidden>
+  <div class="pbar"><button class="btn" id="pback">← Back</button><span class="ptitle" id="ptitle2b"></span><span class="pby" id="pby"></span><button class="btn go" id="pgo">⚑ Green flag</button><button class="btn stop" id="pstop">■ Stop</button><button class="btn" id="pfull">⛶ Full screen</button><button class="btn" id="premix">Remix</button></div>
+  <div id="pstagebox"></div>
+  <p class="phelp" id="phelp"></p>
+</section>
 <section id="home" hidden>
-  <nav class="topnav"><span class="brand">Blockstar</span><button class="btn" id="navExplore">Explore</button><button class="btn go" id="navCreate">Create</button></nav>
-  <div class="hero"><span class="pill">Blockstar v2.3 · multi-sprite editor · 150+ blocks</span><h2>Make games with blocks</h2><p>Drag blocks, edit the code, and publish your games for everyone to play.</p><div class="cta"><button class="btn go big" id="heroCreate">+ Create a game</button><button class="btn big" id="heroExplore">Explore games</button></div></div>
+  <nav class="topnav"><span class="brand">Blockstar</span><button class="btn" id="storeBtn">🪙 Store</button><button class="btn" id="tutBtn">▶ Tutorial</button><button class="btn" id="navExplore">Explore</button><button class="btn go" id="navCreate">Create</button></nav>
+  <div class="hero"><span class="pill">Blockstar · 150+ blocks · no typing needed</span><h2>Make games with blocks</h2><p>Drag blocks, edit the code, and publish your games for everyone to play.</p><div class="cta"><button class="btn go big" id="heroCreate">+ Create a game</button><button class="btn big" id="heroExplore">Explore games</button></div></div>
   <div class="steps"><div class="step"><b>1</b><h4>Drag blocks</h4><p>Pick blocks from the colored columns and snap them together.</p></div><div class="step"><b>2</b><h4>Or write code</h4><p>Edit the JavaScript and the blocks update to match.</p></div><div class="step"><b>3</b><h4>Publish</h4><p>Share your game with a picture and play it from Explore.</p></div></div>
   <div class="rowhead"><h3 class="sect">Explore games</h3><span class="muted">Published by players</span></div>
   <div id="gamegrid"></div>
   <footer class="foot">Blockstar · make, share, play</footer>
 </section>
 <header id="studioHead"><div class="hl">
-  <h1>Blockstar <span class="ver">v2.3</span></h1>
-  <button class="btn" id="homeBtn">← Home</button><button class="btn go" id="run">▶ Run</button><button class="btn" id="publish">⬆ Publish</button>
+  <h1>Blockstar <span class="ver">v4.6</span></h1>
+  <button class="btn" id="storeBtn2">🪙 Store</button><button class="btn" id="tutBtn2">▶ Tutorial</button><button class="btn" id="homeBtn">← Home</button><button class="btn go" id="run">▶ Run</button><button class="btn" id="fullscreen">⛶ Full screen</button><button class="btn" id="publish">⬆ Publish</button>
   <button class="btn stop" id="stop">■ Stop</button>
   <button class="btn" id="reset">⟲ Reset sprite</button>
-  <button class="btn" id="clear">Clear blocks</button><button class="btn" id="cpanda">🐼 Panda</button><button class="btn" id="cdraw">✏ Draw sprite</button><button class="btn" id="addSprite">＋ Add Sprite</button><select id="spriteSelect" class="btn" aria-label="Select sprite"><option value="0">Sprite 1</option></select>
+  <button class="btn" id="clear">Clear blocks</button><button class="btn" id="cpanda">🐼 Panda</button><button class="btn" id="cdraw">✏ Draw sprite</button>
   </div>
   
   <span id="status">idle</span>
@@ -149,15 +197,23 @@ header .btn{border-radius:999px;padding:6px 14px}
   <div id="right">
     <canvas id="stage" width="480" height="360" role="img" aria-label="Stage with a sprite"></canvas>
     <div class="panel" id="codebox">
-      <div class="ch"><b>JavaScript · active sprite</b><span id="lines"></span><span id="codeerr"></span><span style="margin-left:auto;display:flex;gap:6px"><button class="btn" id="copy">Copy</button><button class="btn" id="copyhtml">Copy as HTML page</button></span></div>
+      <div class="ch"><b>JavaScript</b><span id="lines"></span><span id="codeerr"></span><span style="margin-left:auto;display:flex;gap:6px"><button class="btn" id="copy">Copy</button><button class="btn" id="copyhtml">Copy as HTML page</button></span></div>
       <div id="codewrap"><div id="gut"></div><pre id="code" title="Click to edit the code"></pre><textarea id="codearea" spellcheck="false" hidden aria-label="edit JavaScript"></textarea></div>
     </div>
   </div>
+<div id="assetdlg" class="overlay" hidden><div class="dialog"><h2 id="adtitle">Add item</h2>
+  <label class="mrow">Name <input id="adname" maxlength="30"></label>
+  <label class="mrow">Emoji (sprites only) <input id="ademoji" maxlength="4" placeholder="any emoji"></label>
+  <label class="mrow">Price (coins) <input id="adprice" type="number" value="25" min="0"></label>
+  <label class="mrow">Description <input id="addesc" maxlength="80"></label>
+  <label class="mrow">Code (code packs only) <textarea id="adcode" rows="6" spellcheck="false"></textarea></label>
+  <div class="tb"><button class="btn" id="adcancel">Cancel</button><button class="btn go" id="adsave">Save</button></div></div></div>
 <div id="pubdlg" class="overlay" hidden>
   <div class="dialog" role="dialog" aria-labelledby="pubtitle">
     <h2 id="pubtitle">Publish your game</h2>
     <label class="mrow">Title <input id="ptitle2" maxlength="40" placeholder="My game"></label>
     <label class="mrow">Description <textarea id="pdesc" rows="2" maxlength="140"></textarea></label>
+    <label class="mrow" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="pallow" checked> Let others remix my game</label>
     <div class="tb"><button class="btn" id="pdcancel">Cancel</button><button class="btn go" id="pdgo">Publish</button></div>
   </div>
 </div>
@@ -254,6 +310,60 @@ const SPEC = {
   walk: {c:'motion', l:'walk({0})', a:[['n',8]], js:a=>`await sprite.walk(${a[0]});`},
   hop: {c:'motion', l:'hop({0})', a:[['n',60]], js:a=>`await sprite.hop(${a[0]});`},
   keyHeld: {c:'control', l:'if key {0} held {', a:[['s','a']], body:1, head:a=>`if (keysDown.has(${a[0]}))`},
+  diagUp: {c:'motion', l:'diagUp({0})', a:[['n',10]], js:a=>`await sprite.goTo(sprite.x + ${a[0]}, sprite.y + ${a[0]});`},
+  diagDown: {c:'motion', l:'diagDown({0})', a:[['n',10]], js:a=>`await sprite.goTo(sprite.x + ${a[0]}, sprite.y - ${a[0]});`},
+  diagUpLeft: {c:'motion', l:'diagUpLeft({0})', a:[['n',10]], js:a=>`await sprite.goTo(sprite.x - ${a[0]}, sprite.y + ${a[0]});`},
+  diagDownLeft: {c:'motion', l:'diagDownLeft({0})', a:[['n',10]], js:a=>`await sprite.goTo(sprite.x - ${a[0]}, sprite.y - ${a[0]});`},
+  teleportRandom: {c:'motion', l:'teleportRandom()', a:[], js:()=>'await sprite.goTo(Math.round(Math.random() * 400 - 200), Math.round(Math.random() * 300 - 150));'},
+  nudge: {c:'motion', l:'nudge({0})', a:[['n',20]], js:a=>`await sprite.goTo(sprite.x + (Math.random() - 0.5) * ${a[0]}, sprite.y + (Math.random() - 0.5) * ${a[0]});`},
+  turnRandom: {c:'motion', l:'turnRandom()', a:[], js:()=>'await sprite.turn(Math.random() * 360);'},
+  sizeRandom: {c:'looks', l:'sizeRandom()', a:[], js:()=>'await sprite.setSize(50 + Math.random() * 100);'},
+  colorRandom: {c:'looks', l:'colorRandom()', a:[], js:()=>'await sprite.setColor(Math.random() * 360);'},
+  costumeRandom: {c:'looks', l:'costumeRandom()', a:[], js:()=>'await sprite.setCostume(Math.random() < 0.5 ? "panda" : "drawing");'},
+  sayLength: {c:'looks', l:'sayLength({0})', a:[['s','hi']], js:a=>`await sprite.say(String(${a[0]}).length, 1.5);`},
+  bigger: {c:'looks', l:'bigger()', a:[], js:()=>'await sprite.setSize(sprite.size * 1.5);'},
+  smaller: {c:'looks', l:'smaller()', a:[], js:()=>'await sprite.setSize(sprite.size * 0.75);'},
+  ifLeftHalf: {c:'control', l:'if left half {', a:[], body:1, head:()=>'if (sprite.x < 0)'},
+  ifRightHalf: {c:'control', l:'if right half {', a:[], body:1, head:()=>'if (sprite.x > 0)'},
+  ifTopHalf: {c:'control', l:'if top half {', a:[], body:1, head:()=>'if (sprite.y > 0)'},
+  ifBottomHalf: {c:'control', l:'if bottom half {', a:[], body:1, head:()=>'if (sprite.y < 0)'},
+  ifCostume: {c:'control', l:'if costume({0}) {', a:[['s','panda']], body:1, head:a=>`if (sprite.costume === ${a[0]})`},
+  ifBubble: {c:'control', l:'if bubble showing {', a:[], body:1, head:()=>'if (sprite.bubble !== null)'},
+  repeatWhileKey: {c:'control', l:'repeat while key {0} held {', a:[['s','w']], body:1, yield:1, head:a=>`while (keysDown.has(${a[0]}))`},
+  addRandom: {c:'vars', l:'addRandom({0}, {1})', a:[['v','score'],['n',10]], js:a=>`${a[0]} += Math.floor(Math.random() * ${a[1]});`},
+  percentOf: {c:'vars', l:'percent({0}, {1})', a:[['v','score'],['n',50]], js:a=>`${a[0]} = ${a[0]} * ${a[1]} / 100;`},
+  signVar: {c:'vars', l:'sign({0})', a:[['v','score']], js:a=>`${a[0]} = Math.sign(${a[0]});`},
+  floorVar: {c:'vars', l:'floor({0})', a:[['v','score']], js:a=>`${a[0]} = Math.floor(${a[0]});`},
+  ceilVar: {c:'vars', l:'ceil({0})', a:[['v','score']], js:a=>`${a[0]} = Math.ceil(${a[0]});`},
+  sqrtVar: {c:'vars', l:'sqrt({0})', a:[['v','score']], js:a=>`${a[0]} = Math.sqrt(Math.abs(${a[0]}));`},
+  sunset: {c:'stage', l:'stage.sunset()', a:[], js:()=>'await stage.setBackground("#ff9a62");'},
+  ocean: {c:'stage', l:'stage.ocean()', a:[], js:()=>'await stage.setBackground("#0b3d5c");'},
+  forest: {c:'stage', l:'stage.forest()', a:[], js:()=>'await stage.setBackground("#0d2a1f");'},
+  desert: {c:'stage', l:'stage.desert()', a:[], js:()=>'await stage.setBackground("#e8c07a");'},
+  snow: {c:'stage', l:'stage.snow()', a:[], js:()=>'await stage.setBackground("#e8f4ff");'},
+  lava: {c:'stage', l:'stage.lava()', a:[], js:()=>'await stage.setBackground("#3a0d0d");'},
+  floorGrass: {c:'stage', l:'stage.floorGrass()', a:[], js:()=>'await stage.addFloor("#2e6b3a");'},
+  floorSand: {c:'stage', l:'stage.floorSand()', a:[], js:()=>'await stage.addFloor("#c9a86a");'},
+  floorIce: {c:'stage', l:'stage.floorIce()', a:[], js:()=>'await stage.addFloor("#b9e4f5");'},
+  placeCoin: {c:'stage', l:'stage.placeCoin({0}, {1})', a:[['v','coinSpot'],['n',-60]], js:a=>`await stage.placeCoin(${a[0]}, ${a[1]});`},
+  hideCoin: {c:'stage', l:'stage.hideCoin()', a:[], js:()=>'await stage.hideCoin();'},
+  sound: {c:'stage', l:'play sound {0}', a:[['s','coin']], js:a=>`await stage.sound(${a[0]});`},
+  waitKey: {c:'stage', l:'wait for key {0}', a:[['s','enter']], js:a=>`await stage.waitKey(${a[0]});`},
+  whileGreater: {c:'control', l:'while({0} > {1}) {', a:[['v','score'],['n',0]], body:1, yield:1, head:a=>`while (${a[0]} > ${a[1]})`},
+  ifNearVar: {c:'control', l:'if sprite near({0}, {1}) {', a:[['v','coinSpot'],['n',30]], body:1, head:a=>`if (Math.abs(sprite.x - ${a[0]}) < ${a[1]})`},
+  showScreen: {c:'stage', l:'show screen {0} / {1} / {2}', a:[['s','COIN COLLECT'],['s','Collect 10 coins'],['s','PRESS ENTER']], js:a=>`await stage.showScreen(${a[0]}, ${a[1]}, ${a[2]});`},
+  clearScreen: {c:'stage', l:'clear screen()', a:[], js:()=>'await stage.clearScreen();'},
+  clearLevel: {c:'stage', l:'clear level()', a:[], js:()=>'await stage.clearLevel();'},
+  addPlatform: {c:'stage', l:'platform x {0} y {1} w {2}', a:[['n',-80],['n',-90],['n',120]], js:a=>`await stage.addPlatform(${a[0]}, ${a[1]}, ${a[2]});`},
+  addSpike: {c:'stage', l:'spike x {0} y {1}', a:[['n',0],['n',-150]], js:a=>`await stage.addSpike(${a[0]}, ${a[1]});`},
+  addLava: {c:'stage', l:'lava x {0} y {1} w {2}', a:[['n',0],['n',-150],['n',100]], js:a=>`await stage.addLava(${a[0]}, ${a[1]}, ${a[2]});`},
+  setGoal: {c:'stage', l:'goal x {0} y {1}', a:[['n',200],['n',-105]], js:a=>`await stage.setGoal(${a[0]}, ${a[1]});`},
+  setSpawn: {c:'stage', l:'spawn x {0} y {1}', a:[['n',-200],['n',-105]], js:a=>`await stage.setSpawn(${a[0]}, ${a[1]});`},
+  respawn: {c:'stage', l:'respawn()', a:[], js:()=>'await stage.respawn();'},
+  jump: {c:'motion', l:'jump({0})', a:[['n',14]], js:a=>`await stage.jump(${a[0]});`},
+  gravity: {c:'motion', l:'gravity({0})', a:[['n',0.8]], js:a=>`await stage.gravity(${a[0]});`},
+  ifHazard: {c:'control', l:'if touching hazard {', a:[], body:1, head:()=>'if (stage.hazardHit())'},
+  ifGoal: {c:'control', l:'if at goal {', a:[], body:1, head:()=>'if (stage.atGoal())'},
   raw: {c:'custom', l:'{0}', a:[['r','']], js:a=>a[0]},
   rawc: {c:'custom', l:'{0}', a:[['r','']], body:1, head:a=>a[0]},
   changeX: {c:'motion', l:'changeX({0})', a:[['n',10]], js:a=>`await sprite.changeX(${a[0]});`},
@@ -338,16 +448,44 @@ function pause(s){
   });
 }
 
-const stage = { bg: '#ffffff', floorColor: null,
+const stage = { bg: '#ffffff', floorColor: null, coin: null, screen: null, platforms: [], hazards: [], goal: null, spawn: {x: -200, y: -105}, vy: 0, grounded: false, feet: 45,
   async addFloor(c){ this.floorColor = String(c); await pause(.05); },
   async setBackground(c){ this.bg = String(c); await pause(.05); },
   async clearFloor(){ this.floorColor = null; await pause(.05); },
   async flashBg(c, s){ const o = this.bg; this.bg = String(c); try { await pause(num(s)); } finally { this.bg = o; } },
-  async toggleFloor(c){ this.floorColor = this.floorColor ? null : String(c); await pause(.05); }
+  async toggleFloor(c){ this.floorColor = this.floorColor ? null : String(c); await pause(.05); },
+  async placeCoin(x, y){ this.coin = {x: clamp(num(x), -240, 240), y: clamp(num(y), -150, 150)}; await pause(.05); },
+  async hideCoin(){ this.coin = null; await pause(.05); },
+  audio: null,
+  tone(f, d, t, v){ if (!this.audio) this.audio = new AudioContext(); const ac = this.audio; if (ac.state === 'suspended') ac.resume(); const o = ac.createOscillator(), g = ac.createGain(); o.type = t; o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(ac.destination); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + d); o.start(); o.stop(ac.currentTime + d); },
+  async sound(n){ const seq = {click: [[600, .05, 'triangle', .1]], step: [[180, .03, 'triangle', .03]], coin: [[880, .08, 'square', .1], [1320, .12, 'square', .1]], win: [[523, .18, 'square', .12], [659, .18, 'square', .12], [784, .18, 'square', .12], [1047, .3, 'square', .12]], lose: [[392, .25, 'sawtooth', .1], [330, .25, 'sawtooth', .1], [262, .4, 'sawtooth', .1]]}[String(n)] || []; seq.forEach((x, i) => setTimeout(() => this.tone(...x), i * 110)); await pause(.02); },
+  async waitKey(k){ k = String(k); while (!keysDown.has(k)) await pause(0.05); while (keysDown.has(k)) await pause(0.05); },
+  async showScreen(t, s, b){ this.screen = {t: String(t), s: String(s), b: String(b)}; await pause(.05); },
+  async clearScreen(){ this.screen = null; await pause(.05); },
+  async clearLevel(){ this.platforms = []; this.hazards = []; this.goal = null; this.vy = 0; await pause(.02); },
+  async addPlatform(x, y, w){ this.platforms.push({x: num(x), y: num(y), w: num(w)}); await pause(.01); },
+  async addSpike(x, y){ this.hazards.push({x: num(x), y: num(y), w: 24, h: 22}); await pause(.01); },
+  async addLava(x, y, w){ this.hazards.push({x: num(x), y: num(y), w: num(w), h: 20}); await pause(.01); },
+  async setGoal(x, y){ this.goal = {x: num(x), y: num(y)}; await pause(.01); },
+  async setSpawn(x, y){ this.spawn = {x: num(x), y: num(y)}; await pause(.01); },
+  async respawn(){ sprite.x = this.spawn.x; sprite.y = this.spawn.y; this.vy = 0; await pause(.05); },
+  async jump(h){ if (this.grounded){ this.vy = num(h); this.grounded = false; } await pause(.02); },
+  async gravity(g){
+    const prevFeet = sprite.y - this.feet;
+    this.vy -= num(g); sprite.y += this.vy;
+    const feet = sprite.y - this.feet;
+    let top = -150;
+    for (const p of this.platforms){ if (Math.abs(sprite.x - p.x) < p.w / 2 + 10 && prevFeet >= p.y && feet <= p.y && p.y > top) top = p.y; }
+    this.grounded = false;
+    if (feet <= top){ sprite.y = top + this.feet; this.vy = 0; this.grounded = true; }
+    await pause(.03);
+  },
+  hazardHit(){ const feet = sprite.y - this.feet; if (feet < -200) return true; for (const h of this.hazards){ if (Math.abs(sprite.x - h.x) < h.w / 2 + 12 && feet < h.y + h.h && feet > h.y - 10) return true; } return false; },
+  atGoal(){ return !!this.goal && Math.abs(sprite.x - this.goal.x) < 25 && Math.abs(sprite.y - this.goal.y) < 60; }
 };
 const varStore = {};
 const vars = new Proxy(varStore, {get: (t, k) => Object.prototype.hasOwnProperty.call(t, k) ? t[k] : 0});
-let sprite = {
+const sprite = {
   x:0, y:0, dir:90, size:100, hue:0, bubble:null, lift:0, bob:0, watchers: new Set(), costume: 'panda',
   async move(n){ const r = this.dir*Math.PI/180; this.x = clamp(this.x + n*Math.sin(r), -240, 240); this.y = clamp(this.y + n*Math.cos(r), -180, 180); await pause(.05); },
   async turn(d){ this.dir = (((this.dir + num(d)) % 360) + 360) % 360; await pause(.05); },
@@ -387,17 +525,6 @@ let sprite = {
   async sayForever(t){ this.bubble = String(t); await pause(.05); },
   async spin(s){ const t0 = performance.now(), T = Math.max(0.05, num(s)) * 1000, d0 = this.dir; for (;;){ const k = Math.min(1, (performance.now() - t0) / T); this.dir = d0 + 360 * k; await pause(0.02); if (k >= 1) break; } this.dir = d0; }
 };
-sprite.name = "Player";
-const sprites = [sprite];
-let activeSpriteIndex = 0;
-let scriptsBySprite = {};
-
-function makeSprite(name, costume='panda'){
-  return Object.assign({}, sprite, {
-    name, x:0, y:0, dir:90, size:100, hue:0, bubble:null, lift:0, bob:0,
-    watchers:new Set(), costume
-  });
-}
 
 const costumes = {};
 function textCostume(txt, font, color){ const c = document.createElement('canvas'); c.width = 160; c.height = 160; const g = c.getContext('2d'); g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = color; g.fillText(txt, 80, 84); return c; }
@@ -420,31 +547,29 @@ function draw(){
   ctx.strokeStyle = '#eef2f7'; ctx.lineWidth = 1;
   for (let x = 0; x <= W && view !== '3d'; x += 40){ ctx.beginPath(); ctx.moveTo(x+.5,0); ctx.lineTo(x+.5,H); ctx.stroke(); }
   for (let y = 0; y <= H && view !== '3d'; y += 40){ ctx.beginPath(); ctx.moveTo(0,y+.5); ctx.lineTo(W,y+.5); ctx.stroke(); }
-  for (const sp of sprites){
-    const depth = view === '3d' ? 0.6 + 0.8 * (sp.y + 180) / 360 : 1, fs = 150 * sp.size / 100 * depth;
-    const sx = view === '3d' ? W/2 + sp.x * depth * 0.7 : W/2 + sp.x, sy = view === '3d' ? H*0.86 - (sp.y + 180) / 360 * H*0.6 - (sp.lift || 0) - (sp.bob || 0) : H/2 - sp.y - (sp.lift || 0) - (sp.bob || 0);
-    if (view === '3d'){ ctx.fillStyle = 'rgba(20,30,50,0.22)'; ctx.beginPath(); ctx.ellipse(sx, sy + fs * 0.42, fs * 0.38, fs * 0.09, 0, 0, Math.PI * 2); ctx.fill(); }
-    ctx.save();
-    ctx.translate(sx, sy);
-    ctx.rotate(view === '3d' ? 0 : (sp.dir - 90) * Math.PI/180);
-    if (view === '3d') ctx.scale(Math.max(0.1, Math.abs(Math.cos((sp.dir - 90) * Math.PI/180))), 1);
-    ctx.font = `${fs}px "Apple Color Emoji","Segoe UI Emoji",sans-serif`;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.filter = sp.hue ? `hue-rotate(${sp.hue}deg)` : 'none';
-    const cimg = costumes[sp.costume] || costumes.panda;
-    if (view === '3d'){ ctx.filter = 'brightness(0.55)'; for (let k = 8; k >= 1; k--) ctx.drawImage(cimg, -fs / 2, -fs / 2 + k * 1.6 * depth, fs, fs); ctx.filter = sp.hue ? 'hue-rotate(' + sp.hue + 'deg)' : 'none'; }
-    ctx.drawImage(cimg, -fs / 2, -fs / 2, fs, fs);
-    ctx.restore();
-    ctx.filter = 'none';
-    if (sp.bubble){
-      ctx.font = '15px "Bricolage Grotesque", system-ui, sans-serif';
-      const t = sp.bubble, w = Math.min(260, ctx.measureText(t).width + 22), h = 30;
-      const bx = Math.max(4, Math.min(W - w - 4, sx - w/2)), by = Math.max(4, sy - fs/2 - h - 10);
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#17243a'; ctx.lineWidth = 2;
-      ctx.fillRect(bx, by, w, h); ctx.strokeRect(bx, by, w, h);
-      ctx.fillStyle = '#17243a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(t, bx + w/2, by + h/2, w - 12);
-    }
+  const depth = view === '3d' ? 0.6 + 0.8 * (sprite.y + 180) / 360 : 1, fs = 150 * sprite.size / 100 * depth;
+  const sx = view === '3d' ? W/2 + sprite.x * depth * 0.7 : W/2 + sprite.x, sy = view === '3d' ? H*0.86 - (sprite.y + 180) / 360 * H*0.6 - (sprite.lift || 0) - (sprite.bob || 0) : H/2 - sprite.y - (sprite.lift || 0) - (sprite.bob || 0);
+  if (view === '3d'){ ctx.fillStyle = 'rgba(20,30,50,0.22)'; ctx.beginPath(); ctx.ellipse(sx, sy + fs * 0.42, fs * 0.38, fs * 0.09, 0, 0, Math.PI * 2); ctx.fill(); }
+  ctx.save();
+  ctx.translate(sx, sy);
+  ctx.rotate(view === '3d' ? 0 : (sprite.dir - 90) * Math.PI/180);
+  if (view === '3d') ctx.scale(Math.max(0.1, Math.abs(Math.cos((sprite.dir - 90) * Math.PI/180))), 1);
+  ctx.font = `${fs}px "Apple Color Emoji","Segoe UI Emoji",sans-serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.filter = sprite.hue ? `hue-rotate(${sprite.hue}deg)` : 'none';
+  const cimg = costumes[sprite.costume] || costumes.panda;
+  if (view === '3d'){ ctx.filter = 'brightness(0.55)'; for (let k = 8; k >= 1; k--) ctx.drawImage(cimg, -fs / 2, -fs / 2 + k * 1.6 * depth, fs, fs); ctx.filter = sprite.hue ? 'hue-rotate(' + sprite.hue + 'deg)' : 'none'; }
+  ctx.drawImage(cimg, -fs / 2, -fs / 2, fs, fs);
+  ctx.restore();
+  ctx.filter = 'none';
+  if (sprite.bubble){
+    ctx.font = '15px "Bricolage Grotesque", system-ui, sans-serif';
+    const t = sprite.bubble, w = Math.min(260, ctx.measureText(t).width + 22), h = 30;
+    const bx = clamp(sx - w/2, 4, W - w - 4), by = Math.max(4, sy - fs/2 - h - 10);
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#17243a'; ctx.lineWidth = 2;
+    ctx.fillRect(bx, by, w, h); ctx.strokeRect(bx, by, w, h);
+    ctx.fillStyle = '#17243a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(t, bx + w/2, by + h/2, w - 12);
   }
   let wy = 10;
   ctx.font = '13px "JetBrains Mono", ui-monospace, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -454,6 +579,11 @@ function draw(){
     ctx.fillStyle = '#ffffff'; ctx.fillText(t, 16, wy + 11);
     wy += 26;
   }
+  for (const p of stage.platforms){ ctx.fillStyle = '#6b8f3a'; ctx.fillRect(W / 2 + p.x - p.w / 2, H / 2 - p.y, p.w, 12); ctx.fillStyle = '#7a5a3a'; ctx.fillRect(W / 2 + p.x - p.w / 2, H / 2 - p.y + 12, p.w, 10); }
+for (const h of stage.hazards){ if (h.h === 22){ ctx.fillStyle = '#c9d3e0'; for (let i = 0; i < 3; i++){ const bx = W / 2 + h.x - 12 + i * 8; ctx.beginPath(); ctx.moveTo(bx, H / 2 - h.y); ctx.lineTo(bx + 4, H / 2 - h.y - 22); ctx.lineTo(bx + 8, H / 2 - h.y); ctx.fill(); } } else { ctx.fillStyle = '#ff7a1a'; ctx.fillRect(W / 2 + h.x - h.w / 2, H / 2 - h.y - h.h, h.w, h.h); ctx.fillStyle = '#ffd23f'; ctx.fillRect(W / 2 + h.x - h.w / 2, H / 2 - h.y - h.h, h.w, 5); } }
+if (stage.goal){ const gx = W / 2 + stage.goal.x, gy = H / 2 - stage.goal.y; ctx.fillStyle = '#e6edf8'; ctx.fillRect(gx - 2, gy - 60, 4, 60); ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.moveTo(gx + 2, gy - 60); ctx.lineTo(gx + 28, gy - 50); ctx.lineTo(gx + 2, gy - 40); ctx.fill(); }
+if (stage.coin){ const cx = W/2 + stage.coin.x, cy = H/2 - stage.coin.y; ctx.beginPath(); ctx.arc(cx, cy, 16, 0, Math.PI * 2); ctx.fillStyle = '#ffd23f'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#b8860b'; ctx.stroke(); ctx.fillStyle = '#7a5300'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('$', cx, cy + 1); }
+  if (stage.screen){ const sc = stage.screen; ctx.fillStyle = 'rgba(8,12,24,0.8)'; ctx.fillRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 44px sans-serif'; ctx.fillText(sc.t, W / 2, H / 2 - 50); ctx.fillStyle = '#ffffff'; ctx.font = '20px sans-serif'; ctx.fillText(sc.s, W / 2, H / 2); ctx.fillStyle = '#9b5cf0'; ctx.fillRect(W / 2 - 130, H / 2 + 40, 260, 44); ctx.fillStyle = '#ffffff'; ctx.font = 'bold 18px sans-serif'; ctx.fillText(sc.b, W / 2, H / 2 + 62); ctx.textAlign = 'left'; }
   requestAnimationFrame(draw);
 }
 
@@ -469,9 +599,14 @@ function gen(list){
   }).join('\n');
 }
 
-function genAll(list = scripts){
-  const body = gen(list);
-  const html = '<span class="cm">// when green flag clicked</span>\n' + "<i class='kw'>async function</i> main() {\n" + indent(body || '<span class="cm">// drag blocks in to start</span>') + "\n}\n\n<i class='kw'>await</i> main();";
+function keyLegend(text){
+  const names = {a: 'A = walk left', d: 'D = walk right', w: 'W = jump / hop', s: 'S = down', h: 'H = help', enter: 'Enter = start / confirm', space: 'Space = action', arrowleft: 'Left arrow = walk left', arrowright: 'Right arrow = walk right', arrowup: 'Up arrow = jump'};
+  const keys = [...new Set([...text.matchAll(/keysDown\.has\("([^"]+)"\)/g)].map(m => m[1]))];
+  return keys.map(k => '<span class="cm">// keys: ' + (names[k] || k.toUpperCase() + ' = ' + k) + '</span>\n').join('');
+}
+function genAll(){
+  const body = gen(scripts);
+  const html = keyLegend(body.replace(/<[^>]+>/g, '')) + '<span class="cm">// when green flag clicked</span>\n' + "<i class='kw'>async function</i> main() {\n" + indent(body || '<span class="cm">// drag blocks in to start</span>') + "\n}\n\n<i class='kw'>await</i> main();";
   return {html, text: decode(html.replace(/<[^>]+>/g, ''))};
 }
 
@@ -496,18 +631,13 @@ function stopAll(){
   sprite.bubble = null;
 }
 
-async function runScripts(){
+async function runScripts(){ addCoins(2);
   stopAll();
   const id = runId;
   setStatus('running');
   try {
-    scriptsBySprite[String(activeSpriteIndex)] = scripts;
-    const jobs = sprites.map((sp, i) => {
-      const codeForSprite = genAll(scriptsBySprite[String(i)] || []).text;
-      const fn = new AsyncRunner('sprite', 'wait', 'vars', 'stage', 'sprites', codeForSprite);
-      return fn(sp, pause, vars, stage, sprites);
-    });
-    await Promise.all(jobs);
+    const fn = new AsyncRunner('sprite', 'wait', 'vars', 'stage', genAll().text);
+    await fn(sprite, pause, vars, stage);
     if (id === runId) setStatus('finished');
   } catch (e) {
     if (e !== STOP && id === runId){ setStatus('error: ' + e.message); console.error(e); }
@@ -518,7 +648,7 @@ async function runScripts(){
 let uid = 0, scripts = [];
 function mk(op, args){ return {id:'b' + (++uid), op, args: args || SPEC[op].a.map(d => String(d[1])), body: []}; }
 
-function persist(){ try { scriptsBySprite[String(activeSpriteIndex)] = scripts; localStorage.setItem('blockcode', JSON.stringify({scripts, scriptsBySprite, uid, sprites: sprites.map(s => ({name:s.name,x:s.x,y:s.y,costume:s.costume}))})); } catch (e) {} }
+function persist(){ try { localStorage.setItem('blockcode', JSON.stringify({scripts, uid})); } catch (e) {} }
 function changed(){ render(); updateCode(); persist(); }
 function render(){ scriptsEl.innerHTML = ''; scriptsEl.appendChild(renderList(scripts, true)); }
 
@@ -626,56 +756,11 @@ let saved = null;
 try { saved = JSON.parse(localStorage.getItem('blockcode')); } catch (e) {}
 if (saved && Array.isArray(saved.scripts)){
   scripts = saved.scripts; uid = saved.uid || 0;
-  if (saved.scriptsBySprite) scriptsBySprite = saved.scriptsBySprite;
-  if (Array.isArray(saved.sprites) && saved.sprites.length > 1){
-    for (const info of saved.sprites.slice(1)){
-      const extra = makeSprite(info.name || 'Sprite');
-      extra.x = info.x || 0; extra.y = info.y || 0; extra.costume = info.costume || 'panda';
-      sprites.push(extra);
-    }
-  }
 } else {
   const loop = mk('repeat', ['36']);
   loop.body.push(mk('move', ['5']), mk('turn', ['10']));
   scripts = [mk('say', ['Hello!', '2']), loop];
 }
-
-scriptsBySprite[String(activeSpriteIndex)] = scripts;
-
-function refreshSpriteSelect(){
-  const sel = $('spriteSelect');
-  sel.innerHTML = '';
-  sprites.forEach((sp, i) => {
-    const opt = document.createElement('option');
-    opt.value = String(i);
-    opt.textContent = sp.name || ('Sprite ' + (i + 1));
-    sel.appendChild(opt);
-  });
-  sel.value = String(activeSpriteIndex);
-}
-$('spriteSelect').onchange = () => {
-  scriptsBySprite[String(activeSpriteIndex)] = scripts;
-  activeSpriteIndex = Number($('spriteSelect').value) || 0;
-  sprite = sprites[activeSpriteIndex];
-  scripts = scriptsBySprite[String(activeSpriteIndex)] || [];
-  render(); updateCode(); persist();
-  setStatus('Editing ' + sprite.name);
-};
-$('addSprite').onclick = () => {
-  scriptsBySprite[String(activeSpriteIndex)] = scripts;
-  const name = prompt('Name your new sprite:', 'Spike');
-  if (!name || !name.trim()) return;
-  const next = makeSprite(name.trim());
-  next.x = Math.round(Math.random() * 240 - 120);
-  sprites.push(next);
-  activeSpriteIndex = sprites.length - 1;
-  sprite = next;
-  scripts = [];
-  scriptsBySprite[String(activeSpriteIndex)] = scripts;
-  refreshSpriteSelect(); render(); updateCode(); persist();
-  setStatus('Added ' + next.name + '. Add blocks for this sprite, then Run.');
-};
-refreshSpriteSelect();
 
 $('run').onclick = runScripts;
 $('stop').onclick = () => { stopAll(); setStatus('stopped'); };
@@ -905,7 +990,7 @@ function registerCustom(c){
 }
 customs.forEach(registerCustom);
 function buildCustom(){
-  const pal = document.createElement('div'); pal.className = 'pcol'; $('palette').appendChild(pal);
+  const pal = document.createElement('div'); pal.className = 'pcol closed'; $('palette').appendChild(pal);
   const h = document.createElement('h3'); h.textContent = 'Custom'; h.onclick = () => pal.classList.toggle('closed'); pal.appendChild(h);
   for (const c of customs){
     const sp = SPEC[c.id], btn = document.createElement('button');
@@ -1007,11 +1092,12 @@ function renderHome(){
     const title = document.createElement('h4'); title.textContent = g.title;
     const by = document.createElement('small'); by.textContent = 'by ' + g.author + (g.desc ? ' · ' + g.desc : '');
     const row = document.createElement('div'); row.className = 'gbtn';
-    const see = document.createElement('button'); see.className = 'btn'; see.textContent = 'See inside';
+    const see = document.createElement('button'); see.className = 'btn'; see.textContent = 'Remix';
     see.onclick = () => openGame(g, false);
     const play = document.createElement('button'); play.className = 'btn go'; play.textContent = '▶ Play';
     play.onclick = () => openGame(g, true);
-    row.append(see, play);
+    if (g.allowRemix !== false) row.append(see);
+    row.append(play);
     body.append(title, by, row);
     card.append(thumb, body);
     grid.appendChild(card);
@@ -1021,20 +1107,21 @@ function renderHome(){
 function openGame(g, play){
   try { scripts = parseCode(g.code); } catch (e) { setStatus('could not open: ' + e.message); return; }
   render(); updateCode(); persist(); showStudio();
-  if (play) runScripts();
+  if (play) showPlayer(g);
+  setStatus('remixing: ' + g.title);
 }
 
-function publishGame(title, desc){
+function publishGame(title, desc, allow){
   const snap = document.createElement('canvas'); snap.width = 240; snap.height = 180;
   snap.getContext('2d').drawImage(cv, 0, 0, 240, 180);
-  const game = {id: 'p' + Date.now().toString(36), title, desc, author: 'You', code: genAll().text, thumb: snap.toDataURL('image/jpeg', 0.8)};
+  const game = {id: 'p' + Date.now().toString(36), title, desc, author: 'You', code: genAll().text, allowRemix: allow !== false, thumb: snap.toDataURL('image/jpeg', 0.8)};
   published = [game, ...published].slice(0, 30);
   try { localStorage.setItem(GAMES_KEY, JSON.stringify(published)); } catch (e) { setStatus('could not save: storage is full'); }
   return game;
 }
 
-function showHome(){ stopAll(); $('home').hidden = false; $('studioHead').hidden = true; $('studio').hidden = true; renderHome(); }
-function showStudio(){ $('home').hidden = true; $('studioHead').hidden = false; $('studio').hidden = false; }
+function showHome(){ stopAll(); restoreStage(); $('player').hidden = true; $('store').hidden = true; $('home').hidden = false; $('studioHead').hidden = true; $('studio').hidden = true; renderHome(); }
+function showStudio(){ restoreStage(); $('player').hidden = true; $('store').hidden = true; $('home').hidden = true; $('studioHead').hidden = false; $('studio').hidden = false; }
 function newProject(){ stopAll(); $('clear').click(); showStudio(); }
 
 $('navExplore').onclick = showHome;
@@ -1046,7 +1133,7 @@ $('pdcancel').onclick = () => { $('pubdlg').hidden = true; };
 $('pdgo').onclick = () => {
   const title = $('ptitle2').value.trim();
   if (!title) { setStatus('give your game a title'); return; }
-  publishGame(title, $('pdesc').value.trim());
+  publishGame(title, $('pdesc').value.trim(), $('pallow').checked); addCoins(20);
   $('pubdlg').hidden = true; $('ptitle2').value = ''; $('pdesc').value = '';
   setStatus('published: ' + title);
   showHome();
@@ -1057,7 +1144,7 @@ function buildPalette(){
   pal.innerHTML = '';
   const cats = [['motion', 'Motion'], ['looks', 'Looks'], ['control', 'Control'], ['vars', 'Variables'], ['stage', 'Stage']];
   for (const [cls, name] of cats){
-    const col = document.createElement('div'); col.className = 'pcol';
+    const col = document.createElement('div'); col.className = 'pcol closed';
     const h = document.createElement('h3'); h.textContent = name;
     h.onclick = () => col.classList.toggle('closed');
     col.appendChild(h);
@@ -1075,6 +1162,522 @@ function buildPalette(){
   }
 }
 
+$('fullscreen').onclick = () => { const el = $('stage'); (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el); };
+// ---------- player (Scratch-style game page) ----------
+let playing = null;
+function restoreStage(){ $('right').insertBefore(cv, $('right').firstChild); }
+function showPlayer(g){
+  if (g.author !== 'You') addCoins(1);
+  playing = g;
+  try { scripts = parseCode(g.code); } catch (e) {}
+  render(); updateCode(); persist();
+  $('home').hidden = true; $('studioHead').hidden = true; $('studio').hidden = true;
+  $('store').hidden = true;
+  $('player').hidden = false;
+  $('pstagebox').appendChild(cv);
+  $('ptitle2b').textContent = g.title;
+  $('pby').textContent = 'by ' + g.author;
+  $('premix').hidden = g.allowRemix === false;
+  $('phelp').textContent = 'Press the green flag to start. Click the stage, then use the keys.';
+  stopAll(); setStatus('ready');
+}
+$('pback').onclick = showHome;
+$('pgo').onclick = () => { if (playing) runScripts(); };
+$('pstop').onclick = () => { stopAll(); setStatus('stopped'); };
+$('pfull').onclick = () => { const el = cv; (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el); };
+$('premix').onclick = () => { if (playing) openGame(playing, false); };
+// ---------- tutorial: an animated mouse walkthrough ----------
+const TUT_OLD = [
+  {t: 'Click Create to start a new game.', el: () => $('navCreate'), go: () => showHome()},
+  {t: 'Open a color column and click a block. It joins your script.', el: () => document.querySelector('#palette .pcol h3'), go: () => showStudio()},
+  {t: 'Press the green flag to run your game.', el: () => $('run'), go: () => showStudio()},
+  {t: 'Click Publish to share your game with everyone.', el: () => $('publish'), go: () => showStudio()},
+  {t: 'Go to Explore to find your game, then click Play.', el: () => $('navExplore'), go: () => showHome()},
+  {t: 'Now let us make a simple game. Click Create.', el: () => $('navCreate'), go: () => showHome()},
+  {t: 'Open the Motion column.', el: () => tutH3('Motion'), go: () => { showStudio(); tutOpen('Motion'); }},
+  {t: 'Click move(10). The block joins your script.', el: () => tutChip('move'), go: () => { showStudio(); tutOpen('Motion'); tutAdd('move'); }},
+  {t: 'Open the Looks column.', el: () => tutH3('Looks'), go: () => { showStudio(); tutOpen('Looks'); }},
+  {t: 'Click say("Hello!", 2) to add a speech bubble.', el: () => tutChip('say'), go: () => { showStudio(); tutOpen('Looks'); tutAdd('say'); }},
+  {t: 'Press the green flag. Your panda moves and says hello!', el: () => $('run'), go: () => { showStudio(); runScripts(); }},
+  {t: 'You made a simple game! Close the tutorial to keep building.', el: () => $('tutclose'), go: () => {}}
+];
+function tutH3(name){ return [...document.querySelectorAll('#palette .pcol h3')].find(h => h.textContent === name) || null; }
+function tutOpen(name){ const h = tutH3(name); if (h) h.parentElement.classList.remove('closed'); }
+function tutChip(op){ const want = SPEC[op].l.replace(/\{(\d)\}/g, (_, k) => SPEC[op].a[k][1]); return [...document.querySelectorAll('#palette .chip')].find(b => b.textContent === want) || null; }
+function tutAdd(op){ scripts.push(mk(op)); changed(); }
+const TUT_GAME = `// when green flag clicked
+async function main() {
+  await stage.setBackground("#0b1020");
+  await stage.addFloor("#2d3b55");
+  vars.coins = 0;
+  vars.coinSpot = Math.floor(Math.random() * (200 - -200 + 1)) + -200;
+  await stage.placeCoin(vars.coinSpot, -60);
+  await sprite.watch("coins");
+  await sprite.setSize(110);
+  await sprite.goTo(0, -60);
+  await sprite.say("Walk into the gold coin!", 2.5);
+  while (true) {
+    await wait(0);
+    if (keysDown.has("a")) {
+      await sprite.walk(-8);
+    }
+    if (keysDown.has("d")) {
+      await sprite.walk(8);
+    }
+    if (Math.abs(sprite.x - vars.coinSpot) < 30) {
+      vars.coins += 1;
+      vars.coinSpot = Math.floor(Math.random() * (200 - -200 + 1)) + -200;
+      await stage.placeCoin(vars.coinSpot, -60);
+      await sprite.say("+1 coin!", 0.6);
+    }
+  }
+}
+
+await main();`;
+function tutLoadGame(){ showStudio(); try { scripts = parseCode(TUT_GAME); } catch (e) {} render(); updateCode(); persist(); }
+const TUT = [
+  {t: 'Welcome to the studio. Blocks are in the colored columns on the left.', el: () => document.querySelector('#palette .pcol h3'), go: () => showStudio()},
+  {t: 'Here is a coin game written in code. Click the code to edit it, and the blocks update too.', el: () => $('code'), go: () => tutLoadGame()},
+  {t: 'Press the green flag to run it. Click the stage, then use A and D to walk.', el: () => $('run'), go: () => showStudio()},
+  {t: 'Click Publish to share your game with everyone.', el: () => $('publish'), go: () => showStudio()},
+  {t: 'Click Home to find your game on Explore, then press Play.', el: () => $('homeBtn'), go: () => showStudio()}
+];
+let tutI = 0, tutOn = false, tutTimer = 0;
+function tutShow(i){
+  tutI = Math.max(0, Math.min(TUT.length - 1, i));
+  const s = TUT[tutI];
+  s.go();
+  $('tutcap').textContent = (tutI + 1) + ' of ' + TUT.length + ': ' + s.t;
+  requestAnimationFrame(() => {
+    const el = s.el(); if (!el) return;
+    const r = el.getBoundingClientRect();
+    $('tring').style.left = (r.left - 6) + 'px';
+    $('tring').style.top = (r.top - 6) + 'px';
+    $('tring').style.width = (r.width + 12) + 'px';
+    $('tring').style.height = (r.height + 12) + 'px';
+    $('tcursor').style.transform = 'translate(' + (r.left + r.width / 2) + 'px, ' + (r.top + r.height / 2) + 'px)';
+    $('tcursor').classList.remove('click');
+    setTimeout(() => $('tcursor').classList.add('click'), 800);
+  });
+}
+function tutPlay(on){
+  clearInterval(tutTimer); tutOn = on;
+  if (on) tutTimer = setInterval(() => { if (tutI >= TUT.length - 1) tutPlay(false); else tutShow(tutI + 1); }, 3800);
+  $('tutplay').textContent = on ? 'Pause' : 'Play';
+}
+function openTut(){ showStudio(); $('tutbox').hidden = false; $('tring').hidden = false; $('tcursor').hidden = false; tutShow(0); tutPlay(true); }
+function closeTut(){ tutPlay(false); $('tutbox').hidden = true; $('tring').hidden = true; $('tcursor').hidden = true; showHome(); }
+$('tutBtn').onclick = openTut;
+$('tutBtn2').onclick = openTut;
+$('tutplay').onclick = () => tutPlay(!tutOn);
+$('tutnext').onclick = () => { tutPlay(false); tutShow(tutI + 1); };
+$('tutprev').onclick = () => { tutPlay(false); tutShow(tutI - 1); };
+$('tutclose').onclick = closeTut;
+// ---------- coins and the Assets Store ----------
+let coins = 50, owned = [];
+try { const s = JSON.parse(localStorage.getItem('blockstar-store-v2')) || {}; coins = s.coins ?? 50; owned = s.owned || []; } catch (e) {}
+function saveStore(){ try { localStorage.setItem('blockstar-store-v2', JSON.stringify({coins, owned})); } catch (e) {} }
+function updateBal(){ $('coinbal').textContent = '🪙 ' + coins; }
+function addCoins(n){ coins += n; saveStore(); updateBal(); }
+const STORE_SPRITES = [
+  {id: 'fox', em: '🦊', price: 20},
+  {id: 'frog', em: '🐸', price: 20},
+  {id: 'rocket', em: '🚀', price: 40},
+  {id: 'dino', em: '🦖', price: 40},
+  {id: 'robot', em: '🤖', price: 60},
+  {id: 'ghost', em: '👻', price: 60},
+  {id: 'owl', em: '🦉', price: 25},
+  {id: 'penguin', em: '🐧', price: 25},
+  {id: 'unicorn', em: '🦄', price: 50},
+  {id: 'alien', em: '👽', price: 50},
+  {id: 'bee', em: '🐝', price: 30},
+  {id: 'mushroom', em: '🍄', price: 30}
+,
+  {id: 'octopus', em: '🐙', price: 45},
+  {id: 'butterfly', em: '🦋', price: 35},
+  {id: 'turtle', em: '🐢', price: 30},
+  {id: 'crab', em: '🦀', price: 40},
+  {id: 'dolphin', em: '🐬', price: 45},
+  {id: 'flamingo', em: '🦩', price: 55},
+  {id: 'monkey', em: '🐵', price: 35},
+  {id: 'koala', em: '🐨', price: 35},
+  {id: 'lion', em: '🦁', price: 60},
+  {id: 'tiger', em: '🐯', price: 60}
+];
+const STORE_CODE = [
+  {id: 'walk', title: 'Keyboard Walker', price: 30, desc: 'Walk left and right with A and D.', code: `// when green flag clicked
+async function main() {
+  await sprite.goTo(0, -60);
+  while (true) {
+    await wait(0);
+    if (keysDown.has("a")) {
+      await sprite.walk(-8);
+    }
+    if (keysDown.has("d")) {
+      await sprite.walk(8);
+    }
+  }
+}
+
+await main();`},
+  {id: 'rush', title: 'Coin Rush', price: 50, desc: 'Collect coins as they appear.', code: TUT_GAME},
+  {id: 'bubble', title: 'Bubble Talk', price: 20, desc: 'The panda says a new phrase each turn.', code: `// Bubble Talk: the panda says a new phrase each turn.
+// when green flag clicked
+async function main() {
+  vars.phrase = 0;
+  await sprite.watch("phrase");
+  for (let i = 0; i < 8; i++) {
+    vars.phrase += 1;
+    await sprite.say("Hi there!", 1.5);
+    await sprite.move(10);
+  }
+  await sprite.say("That's all!", 2);
+}
+
+await main();`},
+  {id: 'grow', title: 'Grow and Shrink', price: 25, desc: 'The panda breathes in and out.', code: `// Grow and Shrink: the panda breathes in and out forever.
+// when green flag clicked
+async function main() {
+  await sprite.setSize(100);
+  while (true) {
+    await wait(0);
+    await sprite.growBy(4);
+    await wait(0.1);
+    await sprite.shrinkBy(4);
+    await wait(0.1);
+  }
+}
+
+await main();`},
+  {id: 'dance', title: 'Dance Party', price: 35, desc: 'Spin and change colors to the beat.', code: `// Dance Party: spin and change colors to the beat.
+// when green flag clicked
+async function main() {
+  await stage.setBackground("#1a0b2e");
+  for (let i = 0; i < 12; i++) {
+    await sprite.spin(0.5);
+    await sprite.changeColor(30);
+    await stage.flashBg("#ff5fa2", 0.15);
+  }
+  await sprite.say("Dance over!", 2);
+}
+
+await main();`},
+  {id: 'hide', title: 'Hide and Seek', price: 30, desc: 'The panda jumps to a new hiding spot.', code: `// Hide and Seek: the panda jumps to a new hiding spot.
+// when green flag clicked
+async function main() {
+  await sprite.setSize(90);
+  for (let i = 0; i < 6; i++) {
+    await sprite.randomPos();
+    await sprite.say("Found you!", 1.2);
+    await sprite.nextCostume();
+    await wait(1);
+  }
+  await sprite.resetCostume();
+}
+
+await main();`},
+  {id: 'lap', title: 'Lap Counter', price: 30, desc: 'Bounce around and count laps.', code: `// Lap Counter: bounce around the stage and count laps.
+// when green flag clicked
+async function main() {
+  vars.laps = 0;
+  await sprite.watch("laps");
+  for (let i = 0; i < 40; i++) {
+    await sprite.move(12);
+    await sprite.bounce();
+    if (sprite.x > 200) {
+      vars.laps += 1;
+    }
+  }
+  await sprite.say("Laps done!", 2);
+}
+
+await main();`},
+  {id: 'mood', title: 'Mood Ring', price: 25, desc: 'The panda changes mood and says how it feels.', code: `// Mood Ring: the panda changes mood colors and says how it feels.
+// when green flag clicked
+async function main() {
+  await sprite.setColor(0);
+  await sprite.say("Happy!", 1.5);
+  await sprite.setColor(200);
+  await sprite.say("Sleepy...", 1.5);
+  await sprite.setColor(300);
+  await sprite.say("Excited!", 1.5);
+  await sprite.resetEffects();
+}
+
+await main();`},
+  {id: 'target', title: 'Target Practice', price: 40, desc: 'Walk toward the target and count hits.', code: `// Target Practice: walk toward the target and count hits.
+// when green flag clicked
+async function main() {
+  vars.hits = 0;
+  vars.target = 120;
+  await sprite.watch("hits");
+  while (vars.hits < 5) {
+    await wait(0);
+    await sprite.goTo(sprite.x + 6, sprite.y);
+    if (Math.abs(sprite.x - vars.target) < 20) {
+      vars.hits += 1;
+      await sprite.goTo(-200, sprite.y);
+    }
+  }
+  await sprite.say("Target cleared!", 2);
+}
+
+await main();`},
+  {id: 'tour', title: 'Tour Guide', price: 20, desc: 'The panda shows you around the stage.', code: `// Tour Guide: the panda shows you around the stage.
+// when green flag clicked
+async function main() {
+  await sprite.goTo(-200, -60);
+  await sprite.say("This is the stage!", 2);
+  await sprite.goTo(0, -60);
+  await sprite.say("Use blocks to make it move.", 2.5);
+  await sprite.goTo(200, -60);
+  await sprite.say("Now you try!", 2);
+}
+
+await main();`},
+  {id: 'shake', title: 'Shake It', price: 20, desc: 'The panda shakes, then calms down.', code: `// Shake It: the panda shakes, then calms down.
+// when green flag clicked
+async function main() {
+  for (let i = 0; i < 3; i++) {
+    await sprite.shake(0.5);
+    await sprite.say("Whoa!", 0.5);
+  }
+  await sprite.say("Phew.", 2);
+}
+
+await main();`},
+  {id: 'star', title: 'Star Hopper', price: 35, desc: 'Hop as high as you can and count each hop.', code: `// Star Hopper: hop as high as you can and count each hop.
+// when green flag clicked
+async function main() {
+  vars.stars = 0;
+  await sprite.watch("stars");
+  await stage.setBackground("#050816");
+  while (true) {
+    await wait(0);
+    if (keysDown.has("w")) {
+      await sprite.hop(80);
+      vars.stars += 1;
+      await sprite.say("Star!", 0.5);
+    }
+  }
+}
+
+await main();`},
+  {id: 'wave', title: 'Color Wave', price: 30, desc: 'The panda turns and changes color in a wave.', code: `// Color Wave: the panda turns and changes color in a wave.
+// when green flag clicked
+async function main() {
+  await stage.setBackground("#101828");
+  for (let i = 0; i < 20; i++) {
+    await sprite.turn(18);
+    await sprite.changeColor(18);
+    await wait(0.1);
+  }
+  await sprite.resetEffects();
+}
+
+await main();`},
+  {id: 'night', title: 'Night Mode', price: 25, desc: 'The sky goes from day to night.', code: `// Night Mode: the sky goes from day to night.
+// when green flag clicked
+async function main() {
+  await stage.setBackground("#8ecae6");
+  await wait(1);
+  await stage.setBackground("#f4a261");
+  await wait(1);
+  await stage.setBackground("#264653");
+  await wait(1);
+  await stage.nightMode();
+  await sprite.say("Good night!", 2);
+}
+
+await main();`},
+  {id: 'weather', title: 'Weather Report', price: 30, desc: 'The panda reports the weather.', code: `// Weather Report: the panda reports the weather around the stage.
+// when green flag clicked
+async function main() {
+  await sprite.say("Today is sunny!", 2);
+  await stage.setBackground("#bfe6ff");
+  await sprite.say("Clouds are coming.", 2);
+  await stage.setBackground("#6c7a89");
+  await sprite.say("Rain is here!", 2);
+  await stage.flashBg("#1d4ed8", 0.3);
+}
+
+await main();`},
+  {id: 'sunrise', title: 'Sunrise', price: 30, desc: 'Watch the sky brighten, one color at a time.', code: `// Sunrise: watch the sky brighten, one color at a time.
+// when green flag clicked
+async function main() {
+  await stage.sunset();
+  await wait(1);
+  await stage.desert();
+  await wait(1);
+  await stage.whiteout();
+  await sprite.say("Good morning!", 2);
+}
+
+await main();`},
+  {id: 'hop', title: 'Hop Hero', price: 25, desc: 'Press W to hop and count your hops.', code: `// when green flag clicked
+async function main() {
+  vars.hops = 0;
+  await sprite.watch("hops");
+  while (true) {
+    await wait(0);
+    if (keysDown.has("w")) {
+      await sprite.hop(60);
+      vars.hops += 1;
+    }
+  }
+}
+
+await main();`},
+  {id: 'sprint', title: 'Sprint Race', price: 30, desc: 'Race across the stage.', code: `// when green flag clicked
+async function main() {
+  await sprite.goTo(-200, -60);
+  for (let i = 0; i < 25; i++) {
+    await sprite.move(12);
+  }
+  await sprite.say("Finish!", 2);
+}
+
+await main();`},
+  {id: 'rainbow', title: 'Rainbow Cycle', price: 35, desc: 'The panda cycles through colors.', code: `// when green flag clicked
+async function main() {
+  await stage.setBackground("#101828");
+  while (true) {
+    await sprite.changeColor(15);
+    await wait(0.1);
+  }
+}
+
+await main();`},
+  {id: 'story', title: 'Story Time', price: 20, desc: 'A short story told in speech bubbles.', code: `// when green flag clicked
+async function main() {
+  await sprite.say("Once upon a time...", 2);
+  await sprite.say("A panda went on an adventure.", 2.5);
+  await sprite.say("The end!", 2);
+}
+
+await main();`},
+  {id: 'countdown', title: 'Countdown', price: 30, desc: 'Count down from 10, then liftoff.', code: `// when green flag clicked
+async function main() {
+  vars.count = 10;
+  await sprite.watch("count");
+  while (vars.count > 0) {
+    await wait(0); // keep the stage responsive
+    await wait(1);
+    vars.count -= 1;
+  }
+  await sprite.say("Liftoff!", 2);
+  while (true) {
+    await wait(0); // keep the stage responsive
+    await sprite.move(10);
+  }
+}
+
+await main();`},
+  {id: 'bounce', title: 'Score Bounce', price: 40, desc: 'Bounce around and count points.', code: `// when green flag clicked
+async function main() {
+  vars.score = 0;
+  await sprite.watch("score");
+  for (let i = 0; i < 20; i++) {
+    await sprite.move(10);
+    await sprite.bounce();
+    vars.score += 1;
+  }
+  await sprite.say("Score done!", 2);
+}
+
+await main();`}
+];
+function buyItem(item, isSprite){
+  if (isOwned(item.id)) return;
+  if (!admin && coins < item.price){ setStatus('not enough coins yet. Play, run, and publish to earn more!'); return; }
+  if (!admin) coins -= item.price; owned.push(item.id);
+  if (isSprite) costumes[item.id] = textCostume(item.em, '120px "Apple Color Emoji","Segoe UI Emoji",sans-serif', '#000');
+  saveStore(); renderStore(); setStatus('bought ' + item.id);
+}
+function useSprite(id){ showStudio(); scripts.push(mk('costume', [id])); changed(); setStatus('added costume(' + id + ')'); }
+function useCode(item){ openGame({title: item.title, code: item.code, author: 'Store'}, false); }
+function renderStore(){
+  updateBal();
+  const sg = $('spritegrid'), cg = $('codegrid');
+  sg.innerHTML = ''; cg.innerHTML = '';
+  const make = (grid, item, isSprite) => {
+    const card = document.createElement('div'); card.className = 'item';
+    const em = document.createElement('div'); em.className = 'em'; em.textContent = item.em || '📜';
+    const name = document.createElement('b'); name.textContent = item.title || item.id;
+    const price = document.createElement('small'); price.textContent = item.price + ' coins' + (item.desc ? ' - ' + item.desc : '');
+    const b = document.createElement('button');
+    if (isOwned(item.id)){ b.className = 'btn go'; b.textContent = isSprite ? 'Add to studio' : 'Open in studio'; b.onclick = () => isSprite ? useSprite(item.id) : useCode(item); }
+    else { b.className = 'btn'; b.textContent = 'Buy'; b.onclick = () => buyItem(item, isSprite); }
+    if (admin){ const d = document.createElement('button'); d.className = 'btn stop'; d.textContent = 'Delete'; d.onclick = () => deleteAsset(item.id); card.append(em, name, price, b, d); } else card.append(em, name, price, b); grid.appendChild(card);
+  };
+  storeSprites().forEach(s => make(sg, s, true));
+  storeCode().forEach(c => make(cg, c, false));
+}
+function showStore(){
+  stopAll(); restoreStage();
+  ['home', 'studioHead', 'studio', 'player'].forEach(id => $(id).hidden = true);
+  $('store').hidden = false;
+  const today = new Date().toDateString();
+  
+  renderStore();
+}
+// ---------- owner mode: Ctrl + Shift + B ----------
+let admin = false;
+let assets = {sprites: [], code: [], hidden: []};
+try { assets = Object.assign(assets, JSON.parse(localStorage.getItem('blockstar-assets')) || {}); } catch (e) {}
+function saveAssets(){ try { localStorage.setItem('blockstar-assets', JSON.stringify(assets)); } catch (e) {} }
+function storeSprites(){ return [...STORE_SPRITES, ...assets.sprites].filter(s => !assets.hidden.includes(s.id)); }
+function storeCode(){ return [...STORE_CODE, ...assets.code].filter(c => !assets.hidden.includes(c.id)); }
+function isOwned(id){ return admin || owned.includes(id); }
+assets.sprites.forEach(s => { costumes[s.id] = textCostume(s.em, '120px "Apple Color Emoji","Segoe UI Emoji",sans-serif', '#000'); });
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'b'){
+    e.preventDefault();
+    admin = !admin;
+    setStatus('owner mode ' + (admin ? 'on' : 'off'));
+    $('adminbar').hidden = !admin;
+    if (!$('store').hidden) renderStore();
+  }
+});
+function deleteAsset(id){
+  if (assets.sprites.some(s => s.id === id)) assets.sprites = assets.sprites.filter(s => s.id !== id);
+  else if (assets.code.some(c => c.id === id)) assets.code = assets.code.filter(c => c.id !== id);
+  else assets.hidden.push(id);
+  owned = owned.filter(x => x !== id);
+  saveStore(); saveAssets(); renderStore(); setStatus('deleted ' + id);
+}
+let adKind = 'sprite';
+function openAdd(kind){
+  adKind = kind;
+  $('adtitle').textContent = kind === 'sprite' ? 'Add a sprite' : 'Add a code pack';
+  $('ademoji').parentElement.hidden = kind !== 'sprite';
+  $('adcode').parentElement.hidden = kind !== 'code';
+  $('assetdlg').hidden = false; $('adname').focus();
+}
+$('addSprite').onclick = () => openAdd('sprite');
+$('addCode').onclick = () => openAdd('code');
+$('restoreAll').onclick = () => { assets.hidden = []; saveAssets(); renderStore(); setStatus('restored removed items'); };
+$('adcancel').onclick = () => { $('assetdlg').hidden = true; };
+$('adsave').onclick = () => {
+  const name = $('adname').value.trim(), price = Math.max(0, parseInt($('adprice').value, 10) || 0), desc = $('addesc').value.trim();
+  if (!name) { setStatus('give it a name'); return; }
+  const id = 'c' + Date.now().toString(36);
+  if (adKind === 'sprite'){
+    const em = $('ademoji').value.trim() || '\u2b50';
+    assets.sprites.push({id, em, price, title: name});
+    costumes[id] = textCostume(em, '120px "Apple Color Emoji","Segoe UI Emoji",sans-serif', '#000');
+  } else {
+    const code = $('adcode').value.trim();
+    if (!code) { setStatus('add some code'); return; }
+    assets.code.push({id, title: name, price, desc, code});
+  }
+  saveAssets(); $('assetdlg').hidden = true;
+  ['adname', 'ademoji', 'addesc', 'adcode'].forEach(k => $(k).value = '');
+  renderStore(); setStatus('added ' + name);
+};
+$('storeBtn').onclick = showStore;
+$('storeBtn2').onclick = showStore;
+$('storeHome').onclick = showHome;
 $('heroExplore').onclick = () => $('gamegrid').scrollIntoView({behavior: 'smooth'});
 showHome();
 </script>
