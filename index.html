@@ -144,6 +144,30 @@ header .btn{border-radius:999px;padding:6px 14px}
 .item small{color:var(--muted)}
 .item .btn{margin-top:4px}
 .adminbar{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 10px}
+.item canvas{width:72px;height:72px}
+.ai{position:fixed;right:16px;bottom:16px;width:330px;background:#fff;border:2px solid #ffd500;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:150;display:flex;flex-direction:column;overflow:hidden}
+.ai-head{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#ffd500}
+.ai-pet{width:52px;height:52px;display:inline-block;animation:bob 2s ease-in-out infinite}
+.ai-pet svg{width:100%;height:100%}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.ai-log{height:200px;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
+.ai-msg{padding:8px 10px;border-radius:10px;background:#fff6c7;font-size:13px;white-space:pre-line;color:#1a1a1a}
+.ai-me{background:#eef2f7;align-self:flex-end}
+.ai-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 8px}
+.ai-chips .btn{padding:4px 8px;font-size:12px}
+.ai-in{display:flex;gap:6px;padding:8px;border-top:1px solid #eee}
+.ai-in input{flex:1;padding:6px 8px;border:1px solid #ccc;border-radius:8px;font:inherit}
+.moreMenu{position:relative}
+.morePanel{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:210px;box-shadow:0 10px 24px rgba(0,0,0,.18);z-index:160}
+.morePanel .btn{text-align:left;border-radius:8px}
+.block{color:#fff;border-radius:11px;padding:7px 9px;margin:6px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 rgba(0,0,0,.18);transition:transform .12s}
+.block:hover{transform:translateX(2px)}
+.panel{box-shadow:0 4px 14px rgba(0,0,0,.06)}
+#stage{box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#palette .chip:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn:hover{filter:brightness(.97)}
+.sound{background:#e11d74}
+.video{background:#0ea5e9}
 .ver{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:0}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 @media (max-width:900px){header{grid-template-columns:1fr}#status{justify-self:start}}
@@ -174,7 +198,7 @@ header .btn{border-radius:999px;padding:6px 14px}
   <p class="phelp" id="phelp"></p>
 </section>
 <section id="home" hidden>
-  <nav class="topnav"><span class="brand">Blockstar</span><button class="btn" id="storeBtn">🪙 Store</button><button class="btn" id="tutBtn">▶ Tutorial</button><button class="btn" id="navExplore">Explore</button><button class="btn go" id="navCreate">Create</button></nav>
+  <nav class="topnav"><span class="brand">Blockstar</span><button class="btn" id="aiBtn2">AI Assistant</button><button class="btn" id="storeBtn">🪙 Store</button><button class="btn" id="tutBtn">▶ Tutorial</button><button class="btn" id="navExplore">Explore</button><button class="btn go" id="navCreate">Create</button></nav>
   <div class="hero"><span class="pill">Blockstar · 150+ blocks · no typing needed</span><h2>Make games with blocks</h2><p>Drag blocks, edit the code, and publish your games for everyone to play.</p><div class="cta"><button class="btn go big" id="heroCreate">+ Create a game</button><button class="btn big" id="heroExplore">Explore games</button></div></div>
   <div class="steps"><div class="step"><b>1</b><h4>Drag blocks</h4><p>Pick blocks from the colored columns and snap them together.</p></div><div class="step"><b>2</b><h4>Or write code</h4><p>Edit the JavaScript and the blocks update to match.</p></div><div class="step"><b>3</b><h4>Publish</h4><p>Share your game with a picture and play it from Explore.</p></div></div>
   <div class="rowhead"><h3 class="sect">Explore games</h3><span class="muted">Published by players</span></div>
@@ -182,8 +206,8 @@ header .btn{border-radius:999px;padding:6px 14px}
   <footer class="foot">Blockstar · make, share, play</footer>
 </section>
 <header id="studioHead"><div class="hl">
-  <h1>Blockstar <span class="ver">v4.6</span></h1>
-  <button class="btn" id="storeBtn2">🪙 Store</button><button class="btn" id="tutBtn2">▶ Tutorial</button><button class="btn" id="homeBtn">← Home</button><button class="btn go" id="run">▶ Run</button><button class="btn" id="fullscreen">⛶ Full screen</button><button class="btn" id="publish">⬆ Publish</button>
+  <h1>Blockstar <span class="ver">v1.18</span></h1>
+  <button class="btn" id="aiBtn">AI Assistant</button><button class="btn" id="storeBtn2">🪙 Store</button><button class="btn" id="tutBtn2">▶ Tutorial</button><button class="btn" id="homeBtn">← Home</button><button class="btn go" id="run">▶ Run</button><button class="btn" id="fullscreen">⛶ Full screen</button><button class="btn" id="publish">⬆ Publish</button>
   <button class="btn stop" id="stop">■ Stop</button>
   <button class="btn" id="reset">⟲ Reset sprite</button>
   <button class="btn" id="clear">Clear blocks</button><button class="btn" id="cpanda">🐼 Panda</button><button class="btn" id="cdraw">✏ Draw sprite</button>
@@ -201,6 +225,12 @@ header .btn{border-radius:999px;padding:6px 14px}
       <div id="codewrap"><div id="gut"></div><pre id="code" title="Click to edit the code"></pre><textarea id="codearea" spellcheck="false" hidden aria-label="edit JavaScript"></textarea></div>
     </div>
   </div>
+<div id="ai" class="ai" hidden>
+  <div class="ai-head"><span id="aipet" class="ai-pet"></span><b>AI Assistant</b><button class="btn" id="aiclose" style="margin-left:auto">Close</button></div>
+  <div class="ai-log" id="ailog"></div>
+  <div class="ai-chips"><button class="btn" data-q="menu">Menu + end game</button><button class="btn" data-q="clicker">Clicker game</button><button class="btn" data-q="steps">Step by step</button></div>
+  <div class="ai-in"><input id="aiq" placeholder="Ask me to make a game"><button class="btn go" id="aisend">Send</button></div>
+</div>
 <div id="assetdlg" class="overlay" hidden><div class="dialog"><h2 id="adtitle">Add item</h2>
   <label class="mrow">Name <input id="adname" maxlength="30"></label>
   <label class="mrow">Emoji (sprites only) <input id="ademoji" maxlength="4" placeholder="any emoji"></label>
@@ -364,6 +394,56 @@ const SPEC = {
   gravity: {c:'motion', l:'gravity({0})', a:[['n',0.8]], js:a=>`await stage.gravity(${a[0]});`},
   ifHazard: {c:'control', l:'if touching hazard {', a:[], body:1, head:()=>'if (stage.hazardHit())'},
   ifGoal: {c:'control', l:'if at goal {', a:[], body:1, head:()=>'if (stage.atGoal())'},
+  showPanel: {c:'stage', l:'show side panel', a:[], js:()=>'await stage.showPanel();'},
+  hidePanel: {c:'stage', l:'hide side panel', a:[], js:()=>'await stage.hidePanel();'},
+  setButtonColor: {c:'stage', l:'set button color {0}', a:[['c','#9b5cf0']], js:a=>`await stage.setButtonColor(${a[0]});`},
+  setLabel: {c:'stage', l:'set label {0}', a:[['s','Broke']], js:a=>`await stage.setLabel(${a[0]});`},
+  showMoneyPanel: {c:'stage', l:'show money panel', a:[], js:()=>'await stage.showMoneyPanel();'},
+  ifSpriteXOver: {c:'control', l:'if sprite x > {0} {', a:[['n',230]], body:1, head:a=>`if (sprite.x > ${a[0]})`},
+  ifSpriteXUnder: {c:'control', l:'if sprite x < {0} {', a:[['n',-230]], body:1, head:a=>`if (sprite.x < ${a[0]})`},
+  goToKeepY: {c:'motion', l:'go to x {0} keep y', a:[['n',-200]], js:a=>`await sprite.goTo(${a[0]}, sprite.y);`},
+  beep: {c:'sound', l:'beep {0} Hz for {1} s', a:[['n',440],['n',0.3]], js:a=>`await stage.beep(${a[0]}, ${a[1]});`},
+  wobble: {c:'sound', l:'wobble sound', a:[['n',1]], js:a=>`await stage.wobble(${a[0]});`},
+  chirp: {c:'sound', l:'chirp sound', a:[], js:()=>'await stage.chirp();'},
+  ding: {c:'sound', l:'ding sound', a:[], js:()=>'await stage.ding();'},
+  pop: {c:'sound', l:'pop sound', a:[], js:()=>'await stage.pop();'},
+  buzz: {c:'sound', l:'buzz sound', a:[], js:()=>'await stage.buzz();'},
+  zap: {c:'sound', l:'zap sound', a:[], js:()=>'await stage.zap();'},
+  setCaption: {c:'video', l:'caption {0}', a:[['s','Once upon a time']], js:a=>`await stage.setCaption(${a[0]});`},
+  typeCaption: {c:'video', l:'type caption {0}', a:[['s','Hello there!']], js:a=>`await stage.typeCaption(${a[0]});`},
+  clearCaption: {c:'video', l:'clear caption()', a:[], js:()=>'await stage.clearCaption();'},
+  fadeToBlack: {c:'video', l:'fade to black over {0} s', a:[['n',1]], js:a=>`await stage.fadeToBlack(${a[0]});`},
+  fadeFromBlack: {c:'video', l:'fade in over {0} s', a:[['n',1]], js:a=>`await stage.fadeFromBlack(${a[0]});`},
+  fadeToWhite: {c:'video', l:'fade to white over {0} s', a:[['n',1]], js:a=>`await stage.fadeToWhite(${a[0]});`},
+  fadeFromWhite: {c:'video', l:'fade in from white over {0} s', a:[['n',1]], js:a=>`await stage.fadeFromWhite(${a[0]});`},
+  shakeScreen: {c:'video', l:'shake screen for {0} s', a:[['n',1]], js:a=>`await stage.shakeScreen(${a[0]});`},
+  flashScreen: {c:'video', l:'flash {0} for {1} s', a:[['c','#ffffff'],['n',0.2]], js:a=>`await stage.flashScreen(${a[0]}, ${a[1]});`},
+  letterbox: {c:'video', l:'letterbox on {0}', a:[['n',1]], js:a=>`await stage.letterbox(${a[0]});`},
+  topCaption: {c:'video', l:'top caption {0}', a:[['s','Chapter 1']], js:a=>`await stage.topCaption(${a[0]});`},
+  clearTopCaption: {c:'video', l:'clear top caption()', a:[], js:()=>'await stage.clearTopCaption();'},
+  bigText: {c:'video', l:'big text {0} for {1} s', a:[['s','THE END'],['n',2]], js:a=>`await stage.bigText(${a[0]}, ${a[1]});`},
+  spotlight: {c:'video', l:'spotlight {0}', a:[['n',1]], js:a=>`await stage.spotlight(${a[0]});`},
+  zoomSprite: {c:'video', l:'zoom sprite to {0} %', a:[['n',150]], js:a=>`await stage.zoomSprite(${a[0]});`},
+  tick: {c:'sound', l:'tick sound', a:[], js:()=>'await stage.tick();'},
+  whoosh: {c:'sound', l:'whoosh sound', a:[], js:()=>'await stage.whoosh();'},
+  thud: {c:'sound', l:'thud sound', a:[], js:()=>'await stage.thud();'},
+  siren: {c:'sound', l:'siren sound', a:[], js:()=>'await stage.siren();'},
+  sparkle: {c:'sound', l:'sparkle sound', a:[], js:()=>'await stage.sparkle();'},
+  heartbeat: {c:'sound', l:'heartbeat sound', a:[], js:()=>'await stage.heartbeat();'},
+  fanfare: {c:'sound', l:'fanfare sound', a:[], js:()=>'await stage.fanfare();'},
+  drumroll: {c:'sound', l:'drumroll sound', a:[], js:()=>'await stage.drumroll();'},
+  applause: {c:'sound', l:'applause sound', a:[], js:()=>'await stage.applause();'},
+  laser: {c:'sound', l:'laser sound', a:[], js:()=>'await stage.laser();'},
+  confetti: {c:'video', l:'confetti for {0} s', a:[['n',3]], js:a=>`await stage.confetti(${a[0]});`},
+  snow: {c:'video', l:'snow for {0} s', a:[['n',3]], js:a=>`await stage.snow(${a[0]});`},
+  rain: {c:'video', l:'rain for {0} s', a:[['n',3]], js:a=>`await stage.rain(${a[0]});`},
+  vignette: {c:'video', l:'vignette {0}', a:[['n',1]], js:a=>`await stage.vignette(${a[0]});`},
+  colorGrade: {c:'video', l:'color grade {0}', a:[['c','#3d7dff']], js:a=>`await stage.colorGrade(${a[0]});`},
+  notify: {c:'sound', l:'notify sound', a:[], js:()=>'await stage.notify();'},
+  gameover: {c:'sound', l:'game over sound', a:[], js:()=>'await stage.gameover();'},
+  levelUp: {c:'sound', l:'level up sound', a:[], js:()=>'await stage.levelUp();'},
+  cash: {c:'sound', l:'cash sound', a:[], js:()=>'await stage.cash();'},
+  countdownBeep: {c:'sound', l:'countdown beep', a:[], js:()=>'await stage.countdownBeep();'},
   raw: {c:'custom', l:'{0}', a:[['r','']], js:a=>a[0]},
   rawc: {c:'custom', l:'{0}', a:[['r','']], body:1, head:a=>a[0]},
   changeX: {c:'motion', l:'changeX({0})', a:[['n',10]], js:a=>`await sprite.changeX(${a[0]});`},
@@ -448,7 +528,7 @@ function pause(s){
   });
 }
 
-const stage = { bg: '#ffffff', floorColor: null, coin: null, screen: null, platforms: [], hazards: [], goal: null, spawn: {x: -200, y: -105}, vy: 0, grounded: false, feet: 45,
+const stage = { bg: '#ffffff', floorColor: null, coin: null, screen: null, panel: false, buttonColor: '#9b5cf0', label: '', caption: '', fade: 0, white: 0, flashA: 0, flashC: '#ffffff', letter: 0, top: '', big: '', spot: false, fx: null, vig: false, grade: null, platforms: [], hazards: [], goal: null, spawn: {x: -200, y: -105}, vy: 0, grounded: false, feet: 45,
   async addFloor(c){ this.floorColor = String(c); await pause(.05); },
   async setBackground(c){ this.bg = String(c); await pause(.05); },
   async clearFloor(){ this.floorColor = null; await pause(.05); },
@@ -462,6 +542,34 @@ const stage = { bg: '#ffffff', floorColor: null, coin: null, screen: null, platf
   async waitKey(k){ k = String(k); while (!keysDown.has(k)) await pause(0.05); while (keysDown.has(k)) await pause(0.05); },
   async showScreen(t, s, b){ this.screen = {t: String(t), s: String(s), b: String(b)}; await pause(.05); },
   async clearScreen(){ this.screen = null; await pause(.05); },
+  async showPanel(){ this.panel = true; await pause(.05); },
+  async hidePanel(){ this.panel = false; await pause(.05); },
+  async fxRun(kind, s){ const cols = ['#ffd500', '#ff5fa2', '#3d7dff', '#22c55e', '#ff8c1a']; const parts = Array.from({length: 70}, () => ({x: Math.random() * W, y: -Math.random() * H, vx: kind === 'confetti' ? (Math.random() - .5) * 2 : 0, vy: kind === 'rain' ? 9 + Math.random() * 5 : kind === 'snow' ? 1 + Math.random() * 1.5 : 3 + Math.random() * 4, s: kind === 'snow' ? 3 + Math.random() * 3 : kind === 'rain' ? 2 : 6, c: kind === 'rain' ? '#7dd3fc' : kind === 'snow' ? '#ffffff' : cols[Math.floor(Math.random() * cols.length)]})); this.fx = parts; await pause(num(s)); this.fx = null; },
+  async confetti(s){ await this.fxRun('confetti', s); },
+  async snow(s){ await this.fxRun('snow', s); },
+  async rain(s){ await this.fxRun('rain', s); },
+  async vignette(on){ this.vig = !!num(on); await pause(.02); },
+  async colorGrade(c){ this.grade = String(c); await pause(.02); },
+  async fadeToWhite(s){ const n = Math.max(1, Math.round(num(s) * 30)); for (let i = 1; i <= n; i++){ this.white = i / n; await pause(1 / 30); } },
+  async fadeFromWhite(s){ const n = Math.max(1, Math.round(num(s) * 30)); for (let i = n; i >= 0; i--){ this.white = i / n; await pause(1 / 30); } this.white = 0; },
+  async shakeScreen(s){ await sprite.shake(num(s)); },
+  async flashScreen(c, s){ this.flashC = String(c); this.flashA = 0.6; await pause(num(s)); this.flashA = 0; },
+  async letterbox(on){ this.letter = num(on) ? 1 : 0; await pause(.02); },
+  async topCaption(t){ this.top = String(t); await pause(.02); },
+  async clearTopCaption(){ this.top = ''; await pause(.02); },
+  async bigText(t, s){ this.big = String(t); await pause(num(s)); this.big = ''; },
+  async spotlight(on){ this.spot = !!num(on); await pause(.02); },
+  async zoomSprite(p){ await sprite.setSize(num(p) || 100); },
+  async setCaption(t){ this.caption = String(t); await pause(.02); },
+  async clearCaption(){ this.caption = ''; await pause(.02); },
+  async typeCaption(t){ const s = String(t); for (let i = 1; i <= s.length; i++){ this.caption = s.slice(0, i); await pause(0.04); } },
+  async fadeToBlack(s){ const n = Math.max(1, Math.round(num(s) * 30)); for (let i = 1; i <= n; i++){ this.fade = i / n; await pause(1 / 30); } },
+  async fadeFromBlack(s){ const n = Math.max(1, Math.round(num(s) * 30)); for (let i = n; i >= 0; i--){ this.fade = i / n; await pause(1 / 30); } this.fade = 0; },
+  async beep(f, d){ this.tone(num(f), num(d), 'square', 0.1); await pause(num(d)); },
+  async wobble(s){ for (let i = 0; i < 10; i++){ this.tone(300 + i * 50, 0.05, 'triangle', 0.08); await pause(0.05); } },
+  async showMoneyPanel(){ this.panel = true; this.panelMode = 'money'; await pause(.05); },
+  async setButtonColor(c){ this.buttonColor = String(c); await pause(.02); },
+  async setLabel(t){ this.label = String(t); await pause(.02); },
   async clearLevel(){ this.platforms = []; this.hazards = []; this.goal = null; this.vy = 0; await pause(.02); },
   async addPlatform(x, y, w){ this.platforms.push({x: num(x), y: num(y), w: num(w)}); await pause(.01); },
   async addSpike(x, y){ this.hazards.push({x: num(x), y: num(y), w: 24, h: 22}); await pause(.01); },
@@ -483,6 +591,27 @@ const stage = { bg: '#ffffff', floorColor: null, coin: null, screen: null, platf
   hazardHit(){ const feet = sprite.y - this.feet; if (feet < -200) return true; for (const h of this.hazards){ if (Math.abs(sprite.x - h.x) < h.w / 2 + 12 && feet < h.y + h.h && feet > h.y - 10) return true; } return false; },
   atGoal(){ return !!this.goal && Math.abs(sprite.x - this.goal.x) < 25 && Math.abs(sprite.y - this.goal.y) < 60; }
 };
+const PRESETS = {sunset: ['bg', '#ff9a62'], ocean: ['bg', '#0b3d5c'], forest: ['bg', '#0d2a1f'], desert: ['bg', '#e8c07a'], snow: ['bg', '#e8f4ff'], lava: ['bg', '#3a0d0d'], blackout: ['bg', '#000000'], whiteout: ['bg', '#ffffff'], nightMode: ['bg', '#0b1020'], dayMode: ['bg', '#bfe6ff'], resetBg: ['bg', '#ffffff'], floorGrass: ['floor', '#2e6b3a'], floorSand: ['floor', '#c9a86a'], floorIce: ['floor', '#b9e4f5']};
+for (const k of Object.keys(PRESETS)){
+  const [t, c] = PRESETS[k];
+  stage[k] = async function(){ if (t === 'bg') this.bg = c; else this.floorColor = c; await pause(.05); };
+  if (SPEC[k]) SPEC[k].js = () => 'await stage.' + k + '();';
+}
+const SFX = {chirp: [[1200, .05, 'square', .1]], ding: [[880, .3, 'sine', .12]], pop: [[600, .04, 'triangle', .1]], buzz: [[110, .4, 'sawtooth', .08]], zap: [[1500, .04, 'square', .1], [1000, .04, 'square', .1], [500, .04, 'square', .1], [200, .06, 'square', .1]]};
+for (const k of Object.keys(SFX)){
+  stage[k] = async function(){ let t = 0; for (const [f, d, ty, v] of SFX[k]){ const at = t; setTimeout(() => this.tone(f, d, ty, v), at * 1000); t += d; } await pause(t); };
+  if (SPEC[k]) SPEC[k].js = () => 'await stage.' + k + '();';
+}
+const SFX2 = {tick: [[2000, .02, 'square', .08]], whoosh: Array.from({length: 12}, (_, i) => [200 + i * 120, .03, 'sawtooth', .05]), thud: [[90, .3, 'sine', .3]], siren: Array.from({length: 8}, (_, i) => [i % 2 ? 900 : 600, .15, 'triangle', .1]), sparkle: [[1319, .08, 'sine', .1], [1568, .08, 'sine', .1], [2093, .12, 'sine', .1]], heartbeat: [[60, .12, 'sine', .35], [0, .12, 'sine', 0], [60, .12, 'sine', .25], [0, .5, 'sine', 0]], fanfare: [[523, .15, 'square', .12], [659, .15, 'square', .12], [784, .15, 'square', .12], [1047, .4, 'square', .12]], drumroll: Array.from({length: 16}, () => [180, .05, 'triangle', .1]), applause: Array.from({length: 20}, () => [400 + Math.random() * 700, .03, 'square', .03]), laser: Array.from({length: 10}, (_, i) => [1800 - i * 150, .03, 'sawtooth', .06])};
+for (const k of Object.keys(SFX2)){
+  stage[k] = async function(){ let t = 0; for (const [f, d, ty, v] of SFX2[k]){ const at = t; if (f > 0) setTimeout(() => this.tone(f, d, ty, v), at * 1000); t += d; } await pause(t); };
+  if (SPEC[k]) SPEC[k].js = () => 'await stage.' + k + '();';
+}
+const SFX3 = {notify: [[1047, .08, 'square', .1], [1568, .12, 'square', .1]], gameover: [[523, .2, 'sawtooth', .1], [392, .2, 'sawtooth', .1], [262, .4, 'sawtooth', .1]], levelUp: [[523, .1, 'square', .1], [659, .1, 'square', .1], [784, .1, 'square', .1], [1047, .2, 'square', .1]], cash: [[1760, .05, 'square', .08], [2093, .05, 'square', .08], [2637, .1, 'square', .08]], countdownBeep: [[880, .1, 'square', .12], [0, .9, 'sine', 0], [880, .1, 'square', .12], [0, .9, 'sine', 0], [880, .1, 'square', .12], [0, .9, 'sine', 0], [1320, .3, 'square', .14]]};
+for (const k of Object.keys(SFX3)){
+  stage[k] = async function(){ let t = 0; for (const [f, d, ty, v] of SFX3[k]){ const at = t; if (f > 0) setTimeout(() => this.tone(f, d, ty, v), at * 1000); t += d; } await pause(t); };
+  if (SPEC[k]) SPEC[k].js = () => 'await stage.' + k + '();';
+}
 const varStore = {};
 const vars = new Proxy(varStore, {get: (t, k) => Object.prototype.hasOwnProperty.call(t, k) ? t[k] : 0});
 const sprite = {
@@ -542,6 +671,7 @@ function drawFloor(){
 
 function draw(){
   ctx.fillStyle = stage.bg; ctx.fillRect(0, 0, W, H);
+  const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, 'rgba(255,255,255,0.10)'); sky.addColorStop(1, 'rgba(0,0,0,0.35)'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
   if (stage.floorColor && view !== '3d'){ ctx.fillStyle = stage.floorColor; ctx.fillRect(0, H * 0.8, W, H * 0.2); }
   if (view === '3d') drawFloor();
   ctx.strokeStyle = '#eef2f7'; ctx.lineWidth = 1;
@@ -582,8 +712,21 @@ function draw(){
   for (const p of stage.platforms){ ctx.fillStyle = '#6b8f3a'; ctx.fillRect(W / 2 + p.x - p.w / 2, H / 2 - p.y, p.w, 12); ctx.fillStyle = '#7a5a3a'; ctx.fillRect(W / 2 + p.x - p.w / 2, H / 2 - p.y + 12, p.w, 10); }
 for (const h of stage.hazards){ if (h.h === 22){ ctx.fillStyle = '#c9d3e0'; for (let i = 0; i < 3; i++){ const bx = W / 2 + h.x - 12 + i * 8; ctx.beginPath(); ctx.moveTo(bx, H / 2 - h.y); ctx.lineTo(bx + 4, H / 2 - h.y - 22); ctx.lineTo(bx + 8, H / 2 - h.y); ctx.fill(); } } else { ctx.fillStyle = '#ff7a1a'; ctx.fillRect(W / 2 + h.x - h.w / 2, H / 2 - h.y - h.h, h.w, h.h); ctx.fillStyle = '#ffd23f'; ctx.fillRect(W / 2 + h.x - h.w / 2, H / 2 - h.y - h.h, h.w, 5); } }
 if (stage.goal){ const gx = W / 2 + stage.goal.x, gy = H / 2 - stage.goal.y; ctx.fillStyle = '#e6edf8'; ctx.fillRect(gx - 2, gy - 60, 4, 60); ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.moveTo(gx + 2, gy - 60); ctx.lineTo(gx + 28, gy - 50); ctx.lineTo(gx + 2, gy - 40); ctx.fill(); }
+if (stage.panel){ const px = W - 150, py = 8; ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.fillRect(px, py, 142, 200); ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = '#ffd500'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('UPGRADES', px + 10, py + 10); ctx.fillStyle = '#ffffff'; ctx.font = '12px sans-serif'; const lines = stage.panelMode === 'money' ? ['Money: ' + vars.money, 'Class: ' + stage.label, 'Per sec: ' + vars.perSec, '', '1  Buy a job  200', '', 'Keep working to', 'climb the classes'] : ['Points: ' + vars.points, 'Per click: ' + vars.perClick, 'Per sec: ' + vars.perSec, '', '1  Double click  15', '2  Helper  30', '3  Worker  100', '4  Super worker  500']; lines.forEach((t, i) => ctx.fillText(t, px + 10, py + 36 + i * 18)); }
+if (stage.label){ ctx.font = 'bold 13px sans-serif'; const lw = ctx.measureText(stage.label).width + 18, lx = W / 2 + sprite.x, ly = H / 2 - sprite.y - 95 * sprite.size / 100 - 16; ctx.fillStyle = '#ffd500'; ctx.fillRect(lx - lw / 2, ly - 11, lw, 22); ctx.fillStyle = '#1a1a1a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(stage.label, lx, ly); ctx.textAlign = 'left'; }
+if (stage.fade > 0){ ctx.fillStyle = 'rgba(0,0,0,' + stage.fade + ')'; ctx.fillRect(0, 0, W, H); }
+if (stage.caption){ ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const cw = Math.min(W - 20, ctx.measureText(stage.caption).width + 30); ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(W / 2 - cw / 2, H - 46, cw, 30); ctx.fillStyle = '#ffffff'; ctx.fillText(stage.caption, W / 2, H - 31); ctx.textAlign = 'left'; }
+if (stage.white > 0){ ctx.fillStyle = 'rgba(255,255,255,' + stage.white + ')'; ctx.fillRect(0, 0, W, H); }
+if (stage.flashA > 0){ ctx.globalAlpha = stage.flashA; ctx.fillStyle = stage.flashC; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+if (stage.letter){ ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, W, 40); ctx.fillRect(0, H - 40, W, 40); }
+if (stage.top){ ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const tw = Math.min(W - 20, ctx.measureText(stage.top).width + 30); ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(W / 2 - tw / 2, 50, tw, 30); ctx.fillStyle = '#ffffff'; ctx.fillText(stage.top, W / 2, 65); ctx.textAlign = 'left'; }
+if (stage.big){ ctx.font = 'bold 36px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffffff'; ctx.shadowColor = '#000000'; ctx.shadowBlur = 8; ctx.fillText(stage.big, W / 2, H / 2); ctx.shadowBlur = 0; ctx.textAlign = 'left'; }
+if (stage.spot){ ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(W / 2 + sprite.x, H / 2 - sprite.y, 90, 0, Math.PI * 2, true); ctx.fill('evenodd'); }
+if (stage.fx){ for (const p of stage.fx){ p.y += p.vy; p.x += p.vx; if (p.y > H) p.y = -10; if (p.x < 0) p.x = W; if (p.x > W) p.x = 0; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s); } }
+if (stage.vig){ const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.6)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H); }
+if (stage.grade){ ctx.globalAlpha = 0.18; ctx.fillStyle = stage.grade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
 if (stage.coin){ const cx = W/2 + stage.coin.x, cy = H/2 - stage.coin.y; ctx.beginPath(); ctx.arc(cx, cy, 16, 0, Math.PI * 2); ctx.fillStyle = '#ffd23f'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#b8860b'; ctx.stroke(); ctx.fillStyle = '#7a5300'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('$', cx, cy + 1); }
-  if (stage.screen){ const sc = stage.screen; ctx.fillStyle = 'rgba(8,12,24,0.8)'; ctx.fillRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 44px sans-serif'; ctx.fillText(sc.t, W / 2, H / 2 - 50); ctx.fillStyle = '#ffffff'; ctx.font = '20px sans-serif'; ctx.fillText(sc.s, W / 2, H / 2); ctx.fillStyle = '#9b5cf0'; ctx.fillRect(W / 2 - 130, H / 2 + 40, 260, 44); ctx.fillStyle = '#ffffff'; ctx.font = 'bold 18px sans-serif'; ctx.fillText(sc.b, W / 2, H / 2 + 62); ctx.textAlign = 'left'; }
+  if (stage.screen){ const sc = stage.screen; ctx.fillStyle = 'rgba(8,12,24,0.8)'; ctx.fillRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 44px sans-serif'; ctx.fillText(sc.t, W / 2, H / 2 - 50); ctx.fillStyle = '#ffffff'; ctx.font = '20px sans-serif'; ctx.fillText(sc.s, W / 2, H / 2); ctx.fillStyle = stage.buttonColor; ctx.fillRect(W / 2 - 130, H / 2 + 40, 260, 44); ctx.fillStyle = '#ffffff'; ctx.font = 'bold 18px sans-serif'; ctx.fillText(sc.b, W / 2, H / 2 + 62); ctx.textAlign = 'left'; }
   requestAnimationFrame(draw);
 }
 
@@ -1142,7 +1285,7 @@ $('pdgo').onclick = () => {
 function buildPalette(){
   const pal = $('palette');
   pal.innerHTML = '';
-  const cats = [['motion', 'Motion'], ['looks', 'Looks'], ['control', 'Control'], ['vars', 'Variables'], ['stage', 'Stage']];
+  const cats = [['motion', 'Motion'], ['looks', 'Looks'], ['control', 'Control'], ['vars', 'Variables'], ['stage', 'Stage'], ['sound', 'Sound'], ['video', 'Video']];
   for (const [cls, name] of cats){
     const col = document.createElement('div'); col.className = 'pcol closed';
     const h = document.createElement('h3'); h.textContent = name;
@@ -1514,6 +1657,154 @@ async function main() {
 }
 
 await main();`},
+  {id: 'pro_platform', title: 'Pro Platformer', price: 120, desc: 'Jump across platforms, dodge spikes, and reach the flag.', code: `// Pro Platformer: jump across platforms, dodge spikes, reach the flag.
+// when green flag clicked
+async function main() {
+  await stage.setBackground("#0b1020");
+  await stage.addFloor("#2d3b55");
+  await stage.clearLevel();
+  await stage.addPlatform(-80, -90, 120);
+  await stage.addPlatform(120, -20, 100);
+  await stage.addSpike(40, -150);
+  await stage.setSpawn(-200, -105);
+  await stage.setGoal(200, 25);
+  await sprite.setSize(60);
+  await stage.respawn();
+  vars.deaths = 0;
+  await sprite.watch("deaths");
+  while (true) {
+    await wait(0.02);
+    if (keysDown.has("a")) {
+      await sprite.walk(-6);
+    }
+    if (keysDown.has("d")) {
+      await sprite.walk(6);
+    }
+    if (keysDown.has("w")) {
+      await stage.jump(14);
+    }
+    await stage.gravity(0.8);
+    if (stage.hazardHit()) {
+      vars.deaths += 1;
+      await stage.sound("lose");
+      await stage.respawn();
+    }
+    if (stage.atGoal()) {
+      await stage.sound("win");
+      await sprite.say("Flag reached!", 2);
+      await stage.respawn();
+    }
+  }
+}
+
+await main();`},
+  {id: 'pro_clicker', title: 'Pro Clicker', price: 100, desc: 'Click, buy four upgrades, and watch the side panel grow.', code: `// Pro Clicker: click, buy upgrades, and reach 1000 points.
+// when green flag clicked
+async function main() {
+  vars.points = 0;
+  vars.perClick = 1;
+  vars.perSec = 0;
+  vars.tick = 0;
+  await stage.setBackground("#1f1538");
+  await stage.addFloor("#4b3a6b");
+  await stage.showPanel();
+  await sprite.watch("points");
+  await sprite.setSize(110);
+  await sprite.say("C = click. 1-4 = upgrades!", 3);
+  while (vars.points < 1000) {
+    await wait(0.1);
+    vars.tick += 1;
+    if (vars.tick === 10) {
+      vars.tick = 0;
+      vars.points += vars.perSec;
+    }
+    if (keysDown.has("c")) {
+      vars.points += vars.perClick;
+      await sprite.pulse(0.1);
+    }
+    if (keysDown.has("1")) {
+      if (vars.points > 14) {
+        vars.points += -15;
+        vars.perClick *= 2;
+        await sprite.growBy(5);
+        await wait(0.4);
+      }
+    }
+    if (keysDown.has("2")) {
+      if (vars.points > 29) {
+        vars.points += -30;
+        vars.perSec += 1;
+        await wait(0.4);
+      }
+    }
+    if (keysDown.has("3")) {
+      if (vars.points > 99) {
+        vars.points += -100;
+        vars.perSec += 5;
+        await wait(0.4);
+      }
+    }
+    if (keysDown.has("4")) {
+      if (vars.points > 499) {
+        vars.points += -500;
+        vars.perSec += 20;
+        await wait(0.4);
+      }
+    }
+  }
+  await stage.sound("win");
+  await sprite.say("Cookie master!", 3);
+}
+
+await main();`},
+  {id: 'pro_racer', title: 'Pro Racer', price: 90, desc: 'Hold D to race across the stage and finish five laps.', code: `// Pro Racer: hold D to race across the stage. Finish five laps.
+// when green flag clicked
+async function main() {
+  vars.laps = 0;
+  await stage.setBackground("#0d2a1f");
+  await stage.addFloor("#245c3f");
+  await sprite.watch("laps");
+  await sprite.setSize(80);
+  await sprite.goTo(-220, -60);
+  await sprite.say("Hold D to race!", 2);
+  while (vars.laps < 5) {
+    await wait(0.03);
+    if (keysDown.has("d")) {
+      await sprite.move(10);
+    }
+    if (sprite.x > 230) {
+      vars.laps += 1;
+      await sprite.goTo(-220, -60);
+      await stage.sound("coin");
+    }
+  }
+  await stage.setBackground("#1b3d2f");
+  await stage.sound("win");
+  await sprite.say("You finished 5 laps!", 3);
+}
+
+await main();`},
+  {id: 'pro_story', title: 'Pro Story', price: 80, desc: 'An animated story with day, night, and a happy ending.', code: `// Pro Story: an animated story with day, night, and a happy ending.
+// when green flag clicked
+async function main() {
+  await stage.setBackground("#8ecae6");
+  await stage.addFloor("#7ec27e");
+  await sprite.setSize(110);
+  await sprite.goTo(-200, -60);
+  await sprite.say("Once upon a time...", 2);
+  await stage.sunset();
+  await sprite.walk(120);
+  await sprite.say("A panda went looking for adventure.", 2.5);
+  await stage.nightMode();
+  await sprite.say("Night fell, and it grew brave.", 2.5);
+  await stage.sound("coin");
+  await stage.dayMode();
+  await sprite.walk(120);
+  await sprite.spin(1);
+  await sprite.say("The end!", 3);
+}
+
+await main();`},
   {id: 'hop', title: 'Hop Hero', price: 25, desc: 'Press W to hop and count your hops.', code: `// when green flag clicked
 async function main() {
   vars.hops = 0;
@@ -1602,7 +1893,7 @@ function renderStore(){
   sg.innerHTML = ''; cg.innerHTML = '';
   const make = (grid, item, isSprite) => {
     const card = document.createElement('div'); card.className = 'item';
-    const em = document.createElement('div'); em.className = 'em'; em.textContent = item.em || '📜';
+    const em = document.createElement('div'); em.className = 'em'; if (isSprite) em.appendChild(textCostume(item.em)); else em.textContent = '📜';
     const name = document.createElement('b'); name.textContent = item.title || item.id;
     const price = document.createElement('small'); price.textContent = item.price + ' coins' + (item.desc ? ' - ' + item.desc : '');
     const b = document.createElement('button');
@@ -1627,9 +1918,599 @@ let assets = {sprites: [], code: [], hidden: []};
 try { assets = Object.assign(assets, JSON.parse(localStorage.getItem('blockstar-assets')) || {}); } catch (e) {}
 function saveAssets(){ try { localStorage.setItem('blockstar-assets', JSON.stringify(assets)); } catch (e) {} }
 function storeSprites(){ return [...STORE_SPRITES, ...assets.sprites].filter(s => !assets.hidden.includes(s.id)); }
-function storeCode(){ return [...STORE_CODE, ...assets.code].filter(c => !assets.hidden.includes(c.id)); }
+const UPGRADED = {
+  walk: {code: `// Keyboard Walker Pro: walk with A and D, hop with W, and bounce off the edges.
+// when green flag clicked
+async function main() {
+  await stage.setBackground("#0b1020");
+  await stage.addFloor("#2d3b55");
+  await sprite.setSize(100);
+  await sprite.goTo(0, -60);
+  await sprite.say("A/D walk, W hops!", 2);
+  while (true) {
+    await wait(0);
+    if (keysDown.has("a")) {
+      await sprite.walk(-8);
+    }
+    if (keysDown.has("d")) {
+      await sprite.walk(8);
+    }
+    if (keysDown.has("w")) {
+      await sprite.hop(50);
+    }
+    if (sprite.x > 230) {
+      await sprite.say("Edge!", 0.5);
+      await sprite.goTo(-200, -60);
+    }
+  }
+}
+
+await main();`},
+  rush: {code: `// Coin Rush Pro: collect 10 coins before the steps run out.
+// when green flag clicked
+async function main() {
+  vars.coins = 0;
+  vars.moves = 300;
+  vars.spot = 0;
+  await sprite.watch("coins");
+  await sprite.watch("moves");
+  await stage.setBackground("#0b1020");
+  await stage.addFloor("#2d3b55");
+  await stage.showScreen("COIN RUSH", "Collect 10 coins in 300 steps", "PRESS ENTER");
+  await stage.waitKey("enter");
+  await stage.clearScreen();
+  vars.spot = Math.floor(Math.random() * (200 - -200 + 1)) + -200;
+  await stage.placeCoin(vars.spot, -60);
+  while (vars.coins < 10) {
+    await wait(0.03);
+    if (keysDown.has("a")) {
+      await sprite.walk(-8);
+      vars.moves -= 1;
+    }
+    if (keysDown.has("d")) {
+      await sprite.walk(8);
+      vars.moves -= 1;
+    }
+    if (Math.abs(sprite.x - vars.spot) < 30) {
+      await stage.sound("coin");
+      vars.coins += 1;
+      vars.spot = Math.floor(Math.random() * (200 - -200 + 1)) + -200;
+      await stage.placeCoin(vars.spot, -60);
+    }
+    if (vars.moves === 0) {
+      vars.coins = 10;
+    }
+  }
+  await stage.hideCoin();
+  await stage.sound("win");
+  await stage.showScreen("YOU WIN!", "Coin Rush complete", "PRESS ENTER");
+  await stage.waitKey("enter");
+  await stage.clearScreen();
+}
+
+await main();`},
+  bounce: {code: `// Score Bounce Pro: bounce around for 40 moves and beat your score.
+// when green flag clicked
+async function main() {
+  vars.score = 0;
+  await sprite.watch("score");
+  await stage.setBackground("#1a0b2e");
+  await sprite.setSize(90);
+  for (let i = 0; i < 40; i++) {
+    await sprite.move(12);
+    await sprite.bounce();
+    vars.score += 10;
+    await stage.flashBg("#ff5fa2", 0.05);
+  }
+  await stage.sound("win");
+  await sprite.say("Score done!", 3);
+}
+
+await main();`},
+  hop: {code: `// Hop Hero Pro: press W to hop. Each hop adds to your combo.
+// when green flag clicked
+async function main() {
+  vars.hops = 0;
+  vars.combo = 0;
+  await sprite.watch("hops");
+  await stage.setBackground("#050816");
+  await stage.addFloor("#1d2b4f");
+  await sprite.say("Press W to hop!", 2);
+  while (true) {
+    await wait(0);
+    if (keysDown.has("w")) {
+      await sprite.hop(60);
+      vars.hops += 1;
+      vars.combo += 1;
+      await stage.sound("coin");
+      await sprite.say("Combo " + vars.combo, 0.4);
+    }
+  }
+}
+
+await main();`},
+  sprint: {code: `// Sprint Race Pro: race to the finish line before the timer runs out.
+// when green flag clicked
+async function main() {
+  vars.time = 0;
+  await sprite.watch("time");
+  await stage.setBackground("#0d2a1f");
+  await stage.addFloor("#245c3f");
+  await sprite.setSize(80);
+  await sprite.goTo(-220, -60);
+  await stage.showScreen("SPRINT RACE", "Hold D to reach the finish!", "PRESS ENTER");
+  await stage.waitKey("enter");
+  await stage.clearScreen();
+  while (sprite.x < 230) {
+    await wait(0.1);
+    vars.time += 1;
+    if (keysDown.has("d")) {
+      await sprite.move(12);
+    }
+    if (vars.time > 200) {
+      await stage.showScreen("TOO SLOW", "Try again next time", "PRESS ENTER");
+      await stage.waitKey("enter");
+      await stage.clearScreen();
+      await sprite.goTo(-220, -60);
+      vars.time = 0;
+    }
+  }
+  await stage.sound("win");
+  await stage.showScreen("FINISH!", "Time: " + vars.time, "PRESS ENTER");
+  await stage.waitKey("enter");
+  await stage.clearScreen();
+}
+
+await main();`},
+  rainbow: {code: `// Rainbow Cycle Pro: the sky and the panda cycle through colors.
+// when green flag clicked
+async function main() {
+  await sprite.setSize(110);
+  await sprite.say("Look at the colors!", 2);
+  for (let i = 0; i < 4; i++) {
+    await stage.setBackground("#ff6b6b");
+    await wait(0.5);
+    await stage.setBackground("#ffd166");
+    await wait(0.5);
+    await stage.setBackground("#06d6a0");
+    await wait(0.5);
+    await stage.setBackground("#118ab2");
+    await wait(0.5);
+    await stage.setBackground("#7b2cbf");
+    await wait(0.5);
+    await sprite.changeColor(72);
+    await sprite.spin(0.5);
+  }
+  await stage.setBackground("#101828");
+  await sprite.resetEffects();
+  await sprite.say("Rainbow complete!", 2);
+}
+
+await main();`},
+  story: {code: `// Story Time Pro: an animated story with scenes, sound, and an ending.
+// when green flag clicked
+async function main() {
+  await stage.setBackground("#8ecae6");
+  await stage.addFloor("#7ec27e");
+  await sprite.setSize(110);
+  await sprite.goTo(-200, -60);
+  await sprite.say("Once upon a time...", 2);
+  await sprite.say("A panda wanted to see the stars.", 2.5);
+  await stage.sunset();
+  await sprite.walk(100);
+  await sprite.say("The sun was setting.", 2);
+  await stage.nightMode();
+  await sprite.walk(100);
+  await sprite.say("And the stars came out!", 2.5);
+  await stage.sound("coin");
+  await sprite.spin(1);
+  await stage.dayMode();
+  await sprite.say("The end!", 3);
+}
+
+await main();`}
+,
+  bubble: {code: `// Bubble Talk Pro: the panda chats with you, one line at a time.
+// when green flag clicked
+async function main() {
+  await stage.setBackground("#f4f1de");
+  await sprite.setSize(110);
+  await sprite.goTo(-120, -60);
+  await sprite.say("Hi! I am Bubble.", 2);
+  await sprite.say("I can say many things.", 2);
+  await sprite.move(40);
+  await sprite.say("Want to play a game?", 2.5);
+  await stage.sound("click");
+  await sprite.say("Press the green flag to start!", 3);
+}
+
+await main();`},
+  grow: {code: `// Grow and Shrink Pro: the panda breathes in and out, then grows big.
+// when green flag clicked
+async function main() {
+  await stage.setBackground("#101828");
+  await sprite.setSize(100);
+  for (let i = 0; i < 4; i++) {
+    await sprite.growBy(15);
+    await wait(0.2);
+    await sprite.shrinkBy(15);
+    await wait(0.2);
+  }
+  await sprite.setSize(180);
+  await sprite.say("Big panda!", 2);
+  await sprite.resetEffects();
+}
+
+await main();`},
+  dance: {code: `// Dance Party Pro: spin, change colors, and flash the stage to the beat.
+// when green flag clicked
+async function main() {
+  await stage.setBackground("#1a0b2e");
+  for (let i = 0; i < 16; i++) {
+    await sprite.spin(0.4);
+    await sprite.changeColor(25);
+    await stage.flashBg("#ff5fa2", 0.12);
+    await stage.sound("click");
+  }
+  await sprite.resetEffects();
+  await sprite.say("Dance over!", 2);
+}
+
+await main();`},
+  hide: {code: `// Hide and Seek Pro: find the panda in a new spot each round.
+// when green flag clicked
+async function main() {
+  await sprite.setSize(90);
+  for (let i = 0; i < 5; i++) {
+    await sprite.randomPos();
+    await sprite.say("Found you!", 1.2);
+    await sprite.nextCostume();
+    await stage.sound("coin");
+    await wait(1);
+  }
+  await sprite.resetCostume();
+  await sprite.say("Good game!", 2);
+}
+
+await main();`},
+  lap: {code: `// Lap Counter Pro: bounce around and count laps. Five laps wins.
+// when green flag clicked
+async function main() {
+  vars.laps = 0;
+  await sprite.watch("laps");
+  await sprite.setSize(90);
+  while (vars.laps < 5) {
+    await sprite.move(12);
+    await sprite.bounce();
+    if (sprite.x > 200) {
+      vars.laps += 1;
+      await stage.sound("coin");
+      await sprite.goTo(-200, -60);
+    }
+    await wait(0.02);
+  }
+  await stage.sound("win");
+  await sprite.say("5 laps!", 3);
+}
+
+await main();`},
+  mood: {code: `// Mood Ring Pro: the panda changes color, background, and mood.
+// when green flag clicked
+async function main() {
+  await stage.setBackground("#101828");
+  await sprite.setColor(0);
+  await sprite.say("Happy!", 1.5);
+  await stage.setBackground("#2b2d42");
+  await sprite.setColor(200);
+  await sprite.say("Sleepy...", 1.5);
+  await stage.setBackground("#7b2cbf");
+  await sprite.setColor(300);
+  await sprite.say("Excited!", 1.5);
+  await sprite.resetEffects();
+  await stage.setBackground("#101828");
+}
+
+await main();`},
+  target: {code: `// Target Practice Pro: walk to the target five times to win.
+// when green flag clicked
+async function main() {
+  vars.hits = 0;
+  vars.target = 120;
+  await sprite.watch("hits");
+  await stage.setBackground("#0d2a1f");
+  while (vars.hits < 5) {
+    await wait(0);
+    await sprite.goTo(sprite.x + 6, sprite.y);
+    if (Math.abs(sprite.x - vars.target) < 20) {
+      vars.hits += 1;
+      await stage.sound("coin");
+      await sprite.goTo(-200, sprite.y);
+    }
+  }
+  await stage.sound("win");
+  await sprite.say("Target cleared!", 3);
+}
+
+await main();`},
+  tour: {code: `// Tour Guide Pro: a guided tour of the stage and its blocks.
+// when green flag clicked
+async function main() {
+  await stage.setBackground("#eef2f7");
+  await sprite.goTo(-200, -60);
+  await sprite.say("Welcome to the stage!", 2);
+  await sprite.goTo(-60, -60);
+  await sprite.say("Blocks control everything.", 2.5);
+  await sprite.goTo(80, -60);
+  await stage.addFloor("#7ec27e");
+  await sprite.say("Backgrounds and floors too.", 2.5);
+  await sprite.goTo(200, -60);
+  await sprite.say("Now build your own!", 3);
+}
+
+await main();`},
+  shake: {code: `// Shake It Pro: the panda shakes, then calms down.
+// when green flag clicked
+async function main() {
+  await stage.setBackground("#3a0d0d");
+  for (let i = 0; i < 4; i++) {
+    await sprite.shake(0.5);
+    await stage.sound("lose");
+    await sprite.say("Whoa!", 0.5);
+  }
+  await stage.setBackground("#101828");
+  await sprite.say("Phew.", 2);
+}
+
+await main();`},
+  star: {code: `// Star Hopper Pro: press W to hop and collect ten stars.
+// when green flag clicked
+async function main() {
+  vars.stars = 0;
+  await sprite.watch("stars");
+  await stage.setBackground("#050816");
+  await stage.addFloor("#1d2b4f");
+  while (vars.stars < 10) {
+    await wait(0);
+    if (keysDown.has("w")) {
+      await sprite.hop(80);
+      vars.stars += 1;
+      await stage.sound("coin");
+      await wait(0.2);
+    }
+  }
+  await stage.sound("win");
+  await sprite.say("10 stars!", 3);
+}
+
+await main();`},
+  wave: {code: `// Color Wave Pro: the panda turns and changes color in a wave.
+// when green flag clicked
+async function main() {
+  await stage.setBackground("#101828");
+  for (let i = 0; i < 24; i++) {
+    await sprite.turn(15);
+    await sprite.changeColor(15);
+    await wait(0.08);
+  }
+  await sprite.resetEffects();
+  await sprite.say("Wave complete!", 2);
+}
+
+await main();`},
+  night: {code: `// Night Mode Pro: the sky goes from day to night and back.
+// when green flag clicked
+async function main() {
+  await stage.sunset();
+  await wait(1);
+  await stage.desert();
+  await wait(1);
+  await stage.nightMode();
+  await sprite.say("Good night!", 2);
+  await wait(1);
+  await stage.dayMode();
+  await sprite.say("Good morning!", 2);
+}
+
+await main();`},
+  weather: {code: `// Weather Report Pro: the panda reports the weather.
+// when green flag clicked
+async function main() {
+  await sprite.say("Today is sunny!", 2);
+  await stage.setBackground("#bfe6ff");
+  await sprite.say("Clouds are coming.", 2);
+  await stage.setBackground("#6c7a89");
+  await stage.sound("lose");
+  await sprite.say("Rain is here!", 2);
+  await stage.flashBg("#1d4ed8", 0.3);
+  await stage.dayMode();
+}
+
+await main();`},
+  sunrise: {code: `// Sunrise Pro: watch the sky brighten, one color at a time.
+// when green flag clicked
+async function main() {
+  await stage.lava();
+  await wait(1);
+  await stage.sunset();
+  await wait(1);
+  await stage.desert();
+  await wait(1);
+  await stage.whiteout();
+  await sprite.say("Good morning!", 2);
+}
+
+await main();`}
+};
+const UPGRADED2 = {
+  walk: {code: `// Keyboard Walker Max: walk, hop, dash, and count your distance.
+// when green flag clicked
+async function main() {
+  vars.distance = 0;
+  vars.hops = 0;
+  await sprite.watch("distance");
+  await sprite.watch("hops");
+  await stage.setBackground("#0b1020");
+  await stage.addFloor("#2d3b55");
+  await sprite.setSize(100);
+  await sprite.goTo(0, -60);
+  await stage.showScreen("KEYBOARD WALKER", "A/D walk, W hop, S dash", "PRESS ENTER");
+  await stage.waitKey("enter");
+  await stage.clearScreen();
+  await sprite.say("Go explore!", 2);
+  while (true) {
+    await wait(0);
+    if (keysDown.has("a")) {
+      await sprite.walk(-6);
+      vars.distance += 6;
+    }
+    if (keysDown.has("d")) {
+      await sprite.walk(6);
+      vars.distance += 6;
+    }
+    if (keysDown.has("s")) {
+      await sprite.walk(14);
+      vars.distance += 14;
+    }
+    if (keysDown.has("w")) {
+      await sprite.hop(60);
+      vars.hops += 1;
+      await stage.sound("click");
+    }
+    if (sprite.x > 230) {
+      await sprite.goTo(-200, -60);
+      await sprite.say("Back to start!", 1);
+    }
+  }
+}
+
+await main();`},
+  rush: {code: `// Coin Rush Max: three rounds. Each round needs more coins.
+// when green flag clicked
+async function main() {
+  vars.round = 1;
+  vars.need = 5;
+  vars.left = 0;
+  vars.moves = 0;
+  vars.won = 0;
+  vars.spot = 0;
+  await sprite.watch("round");
+  await sprite.watch("left");
+  await sprite.watch("moves");
+  await stage.setBackground("#0b1020");
+  await stage.addFloor("#2d3b55");
+  await sprite.setSize(100);
+  await stage.showScreen("COIN RUSH MAX", "Three rounds. Collect coins fast!", "PRESS ENTER");
+  await stage.waitKey("enter");
+  await stage.clearScreen();
+  while (vars.round < 4) {
+    vars.left = vars.need;
+    vars.moves = 300;
+    vars.won = 0;
+    vars.spot = Math.floor(Math.random() * (200 - -200 + 1)) + -200;
+    await stage.placeCoin(vars.spot, -60);
+    await stage.showScreen("ROUND", "Get ready", "PRESS ENTER");
+    await stage.waitKey("enter");
+    await stage.clearScreen();
+    while (vars.left > 0) {
+      await wait(0.03);
+      if (keysDown.has("a")) {
+        await sprite.walk(-8);
+        vars.moves -= 1;
+      }
+      if (keysDown.has("d")) {
+        await sprite.walk(8);
+        vars.moves -= 1;
+      }
+      if (vars.moves === 0) {
+        vars.left = 0;
+      }
+      if (Math.abs(sprite.x - vars.spot) < 30) {
+        await stage.sound("coin");
+        vars.left -= 1;
+        vars.spot = Math.floor(Math.random() * (200 - -200 + 1)) + -200;
+        await stage.placeCoin(vars.spot, -60);
+      }
+    }
+    await stage.hideCoin();
+    if (vars.moves > 0) {
+      vars.won = 1;
+    }
+    if (vars.won === 1) {
+      await stage.sound("win");
+      await stage.showScreen("ROUND CLEAR", "The next round is harder!", "PRESS ENTER");
+      await stage.waitKey("enter");
+      await stage.clearScreen();
+      vars.round += 1;
+      vars.need += 3;
+    }
+    if (vars.won === 0) {
+      await stage.sound("lose");
+      await stage.showScreen("OUT OF STEPS", "Press ENTER to try again", "PRESS ENTER");
+      await stage.waitKey("enter");
+      await stage.clearScreen();
+    }
+  }
+  await stage.sound("win");
+  await stage.showScreen("ALL ROUNDS!", "You are a coin champion", "PRESS ENTER");
+  await stage.waitKey("enter");
+  await stage.clearScreen();
+}
+
+await main();`},
+  hop: {code: `// Hop Hero Max: three levels. Hop 15 times per level to level up.
+// when green flag clicked
+async function main() {
+  vars.hops = 0;
+  vars.level = 1;
+  vars.combo = 0;
+  await sprite.watch("hops");
+  await sprite.watch("level");
+  await stage.setBackground("#050816");
+  await stage.addFloor("#1d2b4f");
+  await sprite.setSize(100);
+  await stage.showScreen("HOP HERO MAX", "W = hop. Build your combo!", "PRESS ENTER");
+  await stage.waitKey("enter");
+  await stage.clearScreen();
+  while (vars.level < 4) {
+    vars.hops = 0;
+    if (vars.level === 2) {
+      await stage.setBackground("#1b1433");
+    }
+    if (vars.level === 3) {
+      await stage.setBackground("#2a1414");
+    }
+    while (vars.hops < 15) {
+      await wait(0);
+      if (keysDown.has("w")) {
+        await sprite.hop(70);
+        vars.hops += 1;
+        vars.combo += 1;
+        await stage.sound("coin");
+        await wait(0.3);
+      }
+      if (keysDown.has("a")) {
+        await sprite.walk(-5);
+      }
+      if (keysDown.has("d")) {
+        await sprite.walk(5);
+      }
+    }
+    vars.level += 1;
+    await stage.sound("win");
+    await stage.showScreen("LEVEL UP", "On to the next level", "PRESS ENTER");
+    await stage.waitKey("enter");
+    await stage.clearScreen();
+  }
+  await stage.showScreen("HOP HERO!", "You beat all 3 levels", "PRESS ENTER");
+  await stage.waitKey("enter");
+  await stage.clearScreen();
+}
+
+await main();`}
+};
+function storeCode(){ return [...STORE_CODE, ...assets.code].filter(c => !assets.hidden.includes(c.id)).map(c => { const up = UPGRADED2[c.id] || UPGRADED[c.id]; return up ? Object.assign({}, c, up) : c; }); }
 function isOwned(id){ return admin || owned.includes(id); }
-assets.sprites.forEach(s => { costumes[s.id] = textCostume(s.em, '120px "Apple Color Emoji","Segoe UI Emoji",sans-serif', '#000'); });
+[...STORE_SPRITES, ...assets.sprites].forEach(s => { costumes[s.id] = textCostume(s.em); });
 document.addEventListener('keydown', e => {
   if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'b'){
     e.preventDefault();
@@ -1678,7 +2559,150 @@ $('adsave').onclick = () => {
 $('storeBtn').onclick = showStore;
 $('storeBtn2').onclick = showStore;
 $('storeHome').onclick = showHome;
+// ---------- SVG art and the AI Assistant ----------
+function creatureSVG(body, ear){ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><circle cx="80" cy="92" r="56" fill="' + body + '"/><circle cx="40" cy="46" r="20" fill="' + ear + '"/><circle cx="120" cy="46" r="20" fill="' + ear + '"/><circle cx="62" cy="84" r="8" fill="#17243a"/><circle cx="98" cy="84" r="8" fill="#17243a"/><path d="M66 110 Q80 122 94 110" stroke="#17243a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'; }
+function pandaSVG(){ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><circle cx="80" cy="90" r="56" fill="#ffffff" stroke="#222" stroke-width="3"/><circle cx="36" cy="44" r="22" fill="#222"/><circle cx="124" cy="44" r="22" fill="#222"/><ellipse cx="60" cy="82" rx="14" ry="18" fill="#222"/><ellipse cx="100" cy="82" rx="14" ry="18" fill="#222"/><circle cx="60" cy="80" r="5" fill="#fff"/><circle cx="100" cy="80" r="5" fill="#fff"/><ellipse cx="80" cy="112" rx="10" ry="7" fill="#222"/><path d="M70 122 Q80 130 90 122" stroke="#222" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'; }
+function svgCostume(svg){ const c = document.createElement('canvas'); c.width = c.height = 160; const img = new Image(); img.onload = () => { const g = c.getContext('2d'); g.clearRect(0, 0, 160, 160); g.drawImage(img, 0, 0, 160, 160); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); return c; }
+function emojiCostume(ch){ const c = document.createElement('canvas'); c.width = c.height = 160; const g = c.getContext('2d'); g.font = '120px "Apple Color Emoji","Segoe UI Emoji",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ch, 80, 84); return c; }
+function textCostume(txt){ if (String(txt || '').codePointAt(0) === 0x1F43C) return emojiCostume('🐼'); let h = 0; for (const ch of String(txt || 'x')) h = (h * 31 + ch.codePointAt(0)) % 360; return emojiCostume(String(txt || '🐼')); }
+const AI_MENU = `// when green flag clicked
+async function main() {
+  vars.score = 0;
+  await sprite.watch("score");
+  while (true) {
+    await stage.setBackground("#0b1020");
+    await stage.addFloor("#2d3b55");
+    await stage.showScreen("MY GAME", "Collect 5 coins", "PRESS ENTER");
+    await stage.waitKey("enter");
+    await stage.clearScreen();
+    vars.score = 0;
+    vars.spot = Math.floor(Math.random() * (200 - -200 + 1)) + -200;
+    await stage.placeCoin(vars.spot, -60);
+    while (vars.score < 5) {
+      await wait(0.03);
+      if (keysDown.has("a")) {
+        await sprite.walk(-8);
+      }
+      if (keysDown.has("d")) {
+        await sprite.walk(8);
+      }
+      if (Math.abs(sprite.x - vars.spot) < 30) {
+        vars.score += 1;
+        vars.spot = Math.floor(Math.random() * (200 - -200 + 1)) + -200;
+        await stage.placeCoin(vars.spot, -60);
+      }
+    }
+    await stage.hideCoin();
+    await stage.showScreen("YOU WIN!", "Score: 5", "PRESS ENTER");
+    await stage.waitKey("enter");
+    await stage.clearScreen();
+  }
+}
+
+await main();`;
+const AI_CLICKER = `// when green flag clicked
+// Clicker: press C to earn points. 1 = Double Click, 2 = Helper, 3 = Worker, 4 = Super Worker.
+async function main() {
+  vars.points = 0;
+  vars.perClick = 1;
+  vars.perSec = 0;
+  vars.tick = 0;
+  await sprite.watch("points");
+  await sprite.setSize(110);
+  await sprite.say("Press C to click!", 2);
+  while (vars.points < 1000) {
+    await wait(0.1);
+    vars.tick += 1;
+    if (vars.tick === 10) {
+      vars.tick = 0;
+      vars.points += vars.perSec;
+    }
+    if (keysDown.has("c")) {
+      vars.points += vars.perClick;
+      await sprite.pulse(0.1);
+    }
+    if (keysDown.has("1")) {
+      if (vars.points > 14) {
+        vars.points += -15;
+        vars.perClick *= 2;
+        await wait(0.4);
+      }
+    }
+    if (keysDown.has("2")) {
+      if (vars.points > 29) {
+        vars.points += -30;
+        vars.perSec += 1;
+        await wait(0.4);
+      }
+    }
+    if (keysDown.has("3")) {
+      if (vars.points > 99) {
+        vars.points += -100;
+        vars.perSec += 5;
+        await wait(0.4);
+      }
+    }
+    if (keysDown.has("4")) {
+      if (vars.points > 499) {
+        vars.points += -500;
+        vars.perSec += 20;
+        await wait(0.4);
+      }
+    }
+  }
+  await sprite.say("Cookie master!", 3);
+}
+
+await main();`;
+const AI_STEPS = ['Step 1: Open a color column (Motion, Looks, Control...) and click a block to add it.', 'Step 2: Change the numbers inside the blocks to tune the game.', 'Step 3: Use keysDown.has("a") blocks to move with the keyboard.', 'Step 4: Add a menu with show screen and wait for key.', 'Step 5: Add an end screen with show screen when you win or lose.', 'Step 6: Press the green flag to test. Ask me for a finished menu game if you want one.'];
+function aiSay(text, me){ const d = document.createElement('div'); d.className = 'ai-msg' + (me ? ' ai-me' : ''); d.textContent = text; $('ailog').appendChild(d); $('ailog').scrollTop = 1e6; }
+function aiLoad(code, title){ try { scripts = parseCode(code); } catch (e) { aiSay('That code did not load: ' + e.message); return; } showStudio(); render(); updateCode(); persist(); aiSay('I put "' + title + '" in the studio. Press the green flag to run it.'); }
+function aiAnswer(q){
+  q = q.toLowerCase(); aiSay(q, true);
+  if (/menu|end|screen/.test(q)) aiLoad(AI_MENU, 'Menu and End Game');
+  else if (/click/.test(q)) aiLoad(AI_CLICKER, 'Clicker Game');
+  else if (/step|help|how/.test(q)) aiSay(AI_STEPS.join('\n'));
+  else aiFind(q);
+}
+function aiTokens(s){ return String(s).toLowerCase().split(/[^a-z0-9]+/).filter(t => t.length > 1); }
+function aiFind(q){
+  const want = aiTokens(q);
+  const scored = Object.keys(SPEC).filter(op => SPEC[op].c !== 'custom').map(op => {
+    const sp = SPEC[op], words = aiTokens(op + ' ' + sp.l + ' ' + sp.c);
+    return {op, score: want.filter(w => words.includes(w)).length};
+  }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 6);
+  if (!scored.length){ aiSay('I could not find blocks for that. Try words like move, say, wait, coin, or screen.'); return; }
+  aiSay('Here are the blocks that match. Click one to add it to your script:');
+  const box = document.createElement('div'); box.className = 'ai-chips';
+  scored.forEach(({op}) => {
+    const b = document.createElement('button'); b.className = 'btn';
+    b.textContent = SPEC[op].l.replace(/\{(\d)\}/g, (_, k) => SPEC[op].a[k][1]);
+    b.onclick = () => { showStudio(); tutAdd(op); aiSay('Added ' + b.textContent); };
+    box.appendChild(b);
+  });
+  $('ailog').appendChild(box); $('ailog').scrollTop = 1e6;
+}
+$('aiBtn').onclick = () => { $('ai').hidden = !$('ai').hidden; };
+$('aiBtn2').onclick = () => { $('ai').hidden = !$('ai').hidden; };
+$('aiclose').onclick = () => { $('ai').hidden = true; };
+$('aisend').onclick = () => { const q = $('aiq').value.trim(); if (q) aiAnswer(q); $('aiq').value = ''; };
+$('aiq').addEventListener('keydown', e => { if (e.key === 'Enter') $('aisend').click(); });
+document.querySelectorAll('.ai-chips [data-q]').forEach(b => { b.onclick = () => aiAnswer(b.dataset.q); });
+$('aipet').textContent = '🐼'; $('aipet').style.fontSize = '40px';
+aiSay('Hi! I am your helper panda. Ask me to make a game, or ask for step by step help.');
 $('heroExplore').onclick = () => $('gamegrid').scrollIntoView({behavior: 'smooth'});
+// ---------- tidy the studio header: keep the main buttons, move the rest into More ----------
+{
+  const hdr = document.querySelector('#studioHead .hl');
+  const keep = ['homeBtn', 'run', 'stop', 'publish', 'aiBtn', 'storeBtn2'];
+  const more = document.createElement('div'); more.className = 'moreMenu';
+  const mb = document.createElement('button'); mb.className = 'btn'; mb.textContent = 'More ▾';
+  const panel = document.createElement('div'); panel.className = 'morePanel'; panel.hidden = true;
+  [...hdr.querySelectorAll('button')].filter(b => !keep.includes(b.id)).forEach(b => panel.appendChild(b));
+  more.append(mb, panel); hdr.appendChild(more);
+  mb.onclick = e => { e.stopPropagation(); panel.hidden = !panel.hidden; };
+  document.addEventListener('click', () => { panel.hidden = true; });
+}
 showHome();
 </script>
 </body>
